@@ -1,3 +1,10 @@
+## [20.1.3](https://github.com/nulogy/design-system/compare/v20.1.2...v20.1.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* wrap long unbroken content in DescriptionList ([f92c267](https://github.com/nulogy/design-system/commit/f92c2676a63e901fc47c7e4179809cdc50f4eefe))
+
 ## [20.1.2](https://github.com/nulogy/design-system/compare/v20.1.1...v20.1.2) (2026-11-10)
 
 
