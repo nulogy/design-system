@@ -39,7 +39,6 @@ _Coming soon_
 1. If you don't already have access to the [Design System Collaborators](https://github.com/orgs/nulogy/teams/design-system-collaborators/members) team on Github, request access in [#design-system](https://slack.com/app_redirect?channel=design-system)
 2. Clone https://github.com/nulogy/design-system
 3. Do work on a branch and submit a PR describing the changes you've made and why you've made them
-4. Somebody from design ops will take a look and be in touch
 
 Note: NDS follows the [Conventional Commits](https://www.conventionalcommits.org) specification. PRs with only one commit should have the appropriate prefix (ex. 'fix:'). PRs with multiple commits should have the prefix in the PR title.
 
