@@ -1,0 +1,25 @@
+src/DescriptionList/stories/DescriptionList.long-content.story.tsx
+  s_bf24bb55edd565::t_c6507ccb157cdd 1-12,14-50,57-64
+  s_bf24bb55edd565::t_720f067db3aa27 13
+  s_bf24bb55edd565::t_59f5bf61835683 51-56
+src/DescriptionList/DescriptionList.parts.tsx
+  s_bf24bb55edd565::t_457c2dd3cb4f20 65,72,76,89,101,176
+src/DescriptionList/README.md
+  s_bf24bb55edd565::t_59f5bf61835683 36,88-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8fc098be379b3a3774b03f4a92b0363d6993adf3",
+  "prompts": {},
+  "sessions": {
+    "s_bf24bb55edd565": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cfc71cc-bfde-4efe-96aa-6426b5bee7c6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
