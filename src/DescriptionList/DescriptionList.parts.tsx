@@ -62,17 +62,18 @@ export const DescriptionGroup = styled.div<{
 
   return {
     display: "grid",
+    minWidth: 0,
     gridTemplateRows: "auto 1fr",
     ...(showDivider && {
       borderBottom: `1px solid ${theme.colors.lightGrey}`,
     }),
 
     ...(layout === "inline" && {
-      gridTemplateColumns: `minmax(0, ${descriptionTermMaxWidth}) 1fr`,
+      gridTemplateColumns: `minmax(0, min(50%, ${descriptionTermMaxWidth})) minmax(0, 1fr)`,
     }),
 
     ...((layout === "stacked" || layout === "auto") && {
-      gridTemplateColumns: "1fr",
+      gridTemplateColumns: "minmax(0, 1fr)",
     }),
 
     ...(columnSpan && {
@@ -85,7 +86,7 @@ export const DescriptionGroup = styled.div<{
 
     [`@container (min-width: ${autoLayoutBreakpoint})`]: {
       ...(layout === "auto" && {
-        gridTemplateColumns: `minmax(0, min(50%, ${descriptionTermMaxWidth})) 1fr`,
+        gridTemplateColumns: `minmax(0, min(50%, ${descriptionTermMaxWidth})) minmax(0, 1fr)`,
       }),
     },
   };
@@ -97,6 +98,7 @@ export const DescriptionTerm = styled.dt(({ theme }) => {
   return {
     gridColumnStart: 1,
     color: theme.colors.midGrey,
+    overflowWrap: "break-word",
     paddingLeft: theme.space.none,
     paddingRight: theme.space.none,
 
@@ -171,6 +173,7 @@ export const DescriptionDetails = styled.dd(({ theme }) => {
     // narrow stuff + non-auto layout
     margin: 0,
     color: theme.colors.black,
+    overflowWrap: "break-word",
     paddingLeft: theme.space.none,
     paddingRight: theme.space.none,
 

@@ -33,7 +33,7 @@ The main container component that wraps all `DescriptionGroup` elements. It mana
 
 | Prop                      | Type                                                   | Description                                                                                                   | Default     |
 | ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | ----------- |
-| `descriptionTermMaxWidth` | `string`                                               | Controls the maximum width of the description terms. Can be customized using any CSS unit (e.g., `px`, `em`). | `"320px"`   |
+| `descriptionTermMaxWidth` | `string`                                               | Controls the maximum width of the description terms. Can be customized using any CSS unit (e.g., `px`, `em`). In side-by-side layouts the term column is also capped at 50% of the group width. | `"320px"`   |
 | `layout`                  | `"stacked" \| "inline" \| "auto"`                      | Determines the layout of the description list.                                                                | `"stacked"` |
 | `autoLayoutBreakpoint`    | `string`                                               | Defines the breakpoint at which the layout switches to `auto`.                                                | `"640px"`   |
 | `showDivider`             | `boolean`                                              | Toggles the display of dividers between description groups.                                                   | `false`     |
@@ -85,6 +85,8 @@ Contains the detailed description or value corresponding to the `DescriptionTerm
 
 - Uses CSS Container Queries for responsive layouts. When layout is set to "auto", or the columns are configured per breakpoint, the component will switch between layouts based on it's container width, not the screen size.
 - `descriptionTermMaxWidth`, `autoLayoutBreakpoint`, `groupMinWidth` accept any CSS length value, such as `px`, `em`, `ch` or `%`
+- Long unbroken text (e.g. lot codes) wraps within its column. In side-by-side layouts (`inline`, and `auto` above its breakpoint) the term column never exceeds 50% of the group, so details always keep at least half the width.
+- If you nest flex content inside a `DescriptionTerm` or `DescriptionDetails` (e.g. a `Flex` wrapping a `Link` and `Icon`), give the flex item holding long text `minWidth: 0` so it can shrink and wrap.
 - You can provide either a `columns` or `groupMinWidth` prop to the DescriptionList, not both. This is enforced both using TypeScript and at runtime by throwing an error to provide early feedback.
 
 ## Advanced Usage
