@@ -1,0 +1,19 @@
+.claude/commands/create-pr.md
+  s_bf24bb55edd565::t_757c985af7a8a2 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "79c2ba3fbe19f5d1d23f0b85207ab95d096d3cae",
+  "prompts": {},
+  "sessions": {
+    "s_bf24bb55edd565": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cfc71cc-bfde-4efe-96aa-6426b5bee7c6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
