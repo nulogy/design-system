@@ -1,0 +1,19 @@
+CONTRIBUTING.md
+  s_bf24bb55edd565::t_81beded0feaaf0 42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "51324973d6c70b230150e96ceadc4ae023a0958f",
+  "prompts": {},
+  "sessions": {
+    "s_bf24bb55edd565": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cfc71cc-bfde-4efe-96aa-6426b5bee7c6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
