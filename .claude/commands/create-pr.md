@@ -56,4 +56,4 @@ gh api repos/nulogy/design-system/pulls \
 
 ## Step 4 — Post the link
 
-Show the user the PR URL and remind them to post it in `#design-system` Slack (per CONTRIBUTING.md).
+Show the user the PR URL.
