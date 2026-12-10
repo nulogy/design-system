@@ -1,0 +1,29 @@
+.github/workflows/pull-request.yml
+  s_15f7dca5c4963c::t_16d70175f1e194 15-16
+package.json
+  s_15f7dca5c4963c::t_21f8995bb17065 140
+.github/workflows/release.yml
+  s_15f7dca5c4963c::t_16d70175f1e194 14-15
+scripts/github-packages-token.sh
+  s_15f7dca5c4963c::t_16d70175f1e194 8-13
+.github/workflows/chromatic.yml
+  s_15f7dca5c4963c::t_16d70175f1e194 10-11
+pnpm-lock.yaml
+  s_15f7dca5c4963c::t_7c3d0d96c190fb 1-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "944a783aac7bce90a528ca01bd49d80a78888b8e",
+  "prompts": {},
+  "sessions": {
+    "s_15f7dca5c4963c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c32a80e6-d23a-47dc-9b57-9074ec10d919",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
