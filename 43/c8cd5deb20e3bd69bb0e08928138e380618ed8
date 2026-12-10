@@ -1,0 +1,19 @@
+README.md
+  s_5a763c9c8f2aa4::t_7e46f9086ca745 27-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "43c8cd5deb20e3bd69bb0e08928138e380618ed8",
+  "prompts": {},
+  "sessions": {
+    "s_5a763c9c8f2aa4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4f220cf0-b997-4a20-bc4d-fcb97a91aea8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
