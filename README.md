@@ -1,7 +1,6 @@
 # @nulogy/components
 
-![npm (scoped)](https://img.shields.io/npm/v/@nulogy/components.svg?style=flat-square)
-![Build](https://img.shields.io/github/workflow/status/nulogy/design-system/Release?style=flat-square)
+[![Release](https://img.shields.io/github/actions/workflow/status/nulogy/design-system/release.yml?branch=main&label=release&style=flat-square)](https://github.com/nulogy/design-system/actions/workflows/release.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/nulogy/design-system/blob/main/CONTRIBUTING.md)
 
 > Built with React, components make it easy to create interfaces that conform to the principles of the Nulogy Design System.
@@ -24,18 +23,13 @@ gh auth refresh -h github.com -s read:packages   # one-time
 export GITHUB_NPM_AUTH_TOKEN=$(gh auth token)     # add to your shell profile
 ```
 
-Then add the package:
+Then add the package and its peer dependencies (React, ReactDOM, styled-components v6 and `@nulogy/icons` v4) with your package manager, e.g.:
 
-`yarn add @nulogy/components`
+```sh
+pnpm add @nulogy/components @nulogy/icons styled-components@^6
+```
 
-## Peer dependencies
-
-@nulogy/components relies on React, ReactDOM and Styled Components. You will need to add these to your projects dependencies if they are not there already.
-
-To add Styled Components:
-`yarn add styled-components@^5.0.0`
-
-Please check that you are using versions that match the peerDependencies listed in the components/package.json.
+Check that your versions match the `peerDependencies` listed in [package.json](./package.json).
 
 ### 2. Add fonts
 
@@ -60,7 +54,7 @@ If your application supports Japanese, you'll also need to load [IBM Plex Sans J
 
 Note that loading fonts from Google API is just an example and not the most performant way to load fonts for your application. You'll most likely want to include the font's inside your existing asset pipeline.
 
-### 2. Wrap your application in our theme provider
+### 3. Wrap your application in our theme provider
 
 Wrap your application in the NDSProvider component to access Nulogy's theme values and add typographic defaults.
 
@@ -73,7 +67,7 @@ export default function App() {
 }
 ```
 
-### 3. Import desired components
+### 4. Import desired components
 
 ```jsx
 import { Button } from "@nulogy/components";
@@ -96,11 +90,11 @@ A `locale` prop can be passed to `<NDSProvider />` to change the language of ari
 
 ## 🎨 UI Kit
 
-Designers can use NDS in Sketch by downloading the [UI Kit](https://share.goabstract.com/73221fd2-6626-43c8-b95c-e4bec74741ab). See the [Designers' Getting Started Guide](https://nulogy.design/guides/designers/) for more details.
+Designers can use NDS through the design system's Figma library. Ask in [#design-system](slack://channel?team=T024N2KKA&id=CBAFQ4X7X) for access.
 
 ## 📚 Documentation
 
-Component documentation and usage guides are stored in the [github.com/nulogy/nulogy.design](https://github.com/nulogy/nulogy.design) repository.
+Component documentation and usage guides are published at [nulogy.design](https://nulogy.design) and stored in the [nulogy/nulogy.design](https://github.com/nulogy/nulogy.design) repository. Breaking changes and upgrade steps are listed in [MIGRATION.md](./MIGRATION.md).
 
 ## 👋 Work requests
 
@@ -110,7 +104,7 @@ If you encounter a bug, need a new component or new capability of an existing co
 
 ## 🙌 Contributing
 
-Please see [Contributing.MD](https://github.com/nulogy/design-system/blob/main/CONTRIBUTING.md) if you work at Nulogy and would like to contribute.
+Please see [CONTRIBUTING.md](./CONTRIBUTING.md) if you work at Nulogy and would like to contribute.
 
 ## 💬 Questions
 
@@ -120,8 +114,8 @@ Please see [Contributing.MD](https://github.com/nulogy/design-system/blob/main/C
 
 The design-system is a collection of related packages. If you're looking for more packages, see below.
 
-| Package                                                | Description                                                                        |                                                                                                                                 |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| [@nulogy/css](https://github.com/nulogy/nds-css)       | CSS components and utility classes for adding new styles to non-React applications | [![CSS on NPM](https://img.shields.io/npm/v/@nulogy/css?style=flat-square)](https://www.npmjs.com/package/@nulogy/css)          |
-| [@nulogy/icons](https://github.com/nulogy/nds-icons)   | A selection of Material Icon `svgs` used by Nulogy applications                    | [![Icons on NPM](https://img.shields.io/npm/v/@nulogy/icons?style=flat-square)](https://www.npmjs.com/package/@nulogy/icons)    |
-| [@nulogy/tokens](https://github.com/nulogy/nds-tokens) | Design language styles (e.g colours, type, spacing, shadows, etc.)                 | [![Tokens on NPM](https://img.shields.io/npm/v/@nulogy/tokens?style=flat-square)](https://www.npmjs.com/package/@nulogy/tokens) |
+| Package | Description |
+| --- | --- |
+| [@nulogy/css](https://github.com/nulogy/nds-css)       | CSS components and utility classes for adding new styles to non-React applications |
+| [@nulogy/icons](https://github.com/nulogy/nds-icons)   | A selection of Material Icon `svgs` used by Nulogy applications |
+| [@nulogy/tokens](https://github.com/nulogy/nds-tokens) | Design language styles (e.g colours, type, spacing, shadows, etc.) |

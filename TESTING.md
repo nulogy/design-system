@@ -1,29 +1,59 @@
 # Testing
 
-## Component API Testing
+Testing in NDS is Storybook-first. There are three layers:
 
-All parts of the component API should be tested. If the prop only results in a visual change it may be covered with visual tests only. If there are functional differences make sure to test capture these in written tests.
+| Layer                       | Tool                                  | What it covers                                                     |
+| --------------------------- | ------------------------------------- | ------------------------------------------------------------------ |
+| Interaction tests           | Storybook `play()` functions          | Clicks, keyboard, focus, and visible state changes in components   |
+| Unit tests                  | Vitest                                | Pure utility functions only — no component rendering               |
+| Visual regression tests     | Chromatic                             | A snapshot of every story, on every PR                             |
 
-### Visual Testing
+Run them with:
 
-Visual snapshots are taken of each story. Include as many visual variations of the component in stories.
-Some stories may be useful for testing, but aren't useful as component documentation, for example a component with exceptionally long text. Stoires just for testing can be added to the VisualTests folder.
+- `pnpm test` — everything
+- `pnpm test:storybook` — `play()` tests, run in headless Chromium via Playwright
+- `pnpm test:components` — Vitest unit specs
+
+## Component API testing
+
+All parts of the component API should be tested. If a prop only results in a visual change it may be covered by visual tests alone. If there are behavioural differences, cover them with a `play()` function.
+
+### Interaction tests (`play()` functions)
+
+Every interactive component should have at least one story with a `play()` function covering its key behaviour, such as event handlers being called with the correct arguments. Import test utilities from `storybook/test`:
+
+```tsx
+import { expect, fn, userEvent, within } from "storybook/test";
+
+export const Clickable = {
+  args: { onClick: fn() },
+  render: (args) => <Button {...args}>Save</Button>,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByText("Save"));
+    await expect(args.onClick).toHaveBeenCalled();
+  },
+};
+```
+
+These stories are also snapshotted by Chromatic, so they must end in a stable, deterministic state (e.g. freeze time, wait for animations to settle).
+
+### Visual tests
+
+Chromatic snapshots every story. Include as many visual variations of the component in its stories as are useful.
+Some stories are useful for testing but not as component documentation, for example a component with exceptionally long text. Stories just for testing can be added to the `src/VisualTests` folder.
 
 ### Unit tests
 
-Event handlers should be tested with React Testing Library and Vitest within the component folder. Check that the function is called when an event is triggered and called with the correct arguments. This helps us maintain the behaviour developers expect when using our components.
+Vitest specs are reserved for **pure utility functions**. If a test needs to mount a component, it belongs in a `play()` function instead.
 
-Any complex logic the component relies on should also be unit tested. The logic can be separeted from the component into a function so that it can be easily tested with number of different arguments.
+Any complex logic a component relies on should be extracted into a function so it can be tested with a variety of arguments. Spec files live alongside the utility they test (e.g. `src/utils/foo.ts` → `src/utils/foo.spec.ts`).
 
-### E2E tests
+## Selector priority
 
-For any components that are not simply presentational and have user interactions built into them, e2e testing should be done in a real browser with Cypress and storybook to simulate the end user (not developer) interacting with the component.
+There are lots of ways to interact with an element in the DOM, but not all are as resilient to change as others. We try to write our selectors in a way that resembles how a user interacts with components or pages. Our users don't care about the class names we use, so neither should our tests.
 
-## Selector Priority
-
-There are lots of ways to interact with an element in the dom, but not all are as resilient to change as others. We try to write our selectors in a way that resembles how a user interacts with components or pages. Our users don’t care about the class names we use, so neither should our tests.
-
-In light of this, we try to use selectors based on the following priority, as recommended by [react-testing-library](https://testing-library.com/docs/guide-which-query):
+In light of this, we try to use selectors based on the following priority, as recommended by [Testing Library](https://testing-library.com/docs/queries/about#priority):
 
 - Label
 - Placeholder
@@ -41,8 +71,4 @@ And we avoid using:
 - Most HTML tags
 
 Test IDs are added when other options are hard to use.
-Test IDs should be maintained while refactoring to avoid breaking changes that could cause tests to fail in consuming applications.
-
-## Utilities Testing
-
-All .util files should have a corresponding Vitest .spec file that tests a variety of arguments with each utility function.
+Test IDs must be maintained while refactoring to avoid breaking tests in consuming applications.
