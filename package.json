@@ -78,7 +78,7 @@
     "@semantic-release/release-notes-generator": "^14.1.0",
     "@storybook/addon-a11y": "10.5.3",
     "@storybook/addon-docs": "10.5.3",
-    "@storybook/addon-vitest": "10.5.3",
+    "@storybook/addon-vitest": "10.6.2",
     "@storybook/react-vite": "10.5.3",
     "@testing-library/react": "^16.0.0",
     "@types/css-mediaquery": "^0.1.4",
