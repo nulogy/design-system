@@ -1,0 +1,27 @@
+TESTING.md
+  s_5a763c9c8f2aa4::t_383141fd3dcd40 3,5-9,11,13-15,17-21,23,25-26,28-37,39,41-46,48,50-56,74
+CLAUDE.md
+  s_5a763c9c8f2aa4::t_775cf29bd276ef 43,48,50,92
+README.md
+  s_5a763c9c8f2aa4::t_775cf29bd276ef 3,26,28-30,32,57,70,93,97,107,117-121
+src/Popper/README.md
+  s_5a763c9c8f2aa4::t_775cf29bd276ef 3
+CONTRIBUTING.md
+  s_5a763c9c8f2aa4::t_8cd54f23bd7d7a 3,5,8,10-12,18,20-26,28,30,32-40,42-54,58-61,63,65,67-69,71,73,75,77,79-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e11530b5e438f12669ed576c7f55dba7b69b7f9c",
+  "prompts": {},
+  "sessions": {
+    "s_5a763c9c8f2aa4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4f220cf0-b997-4a20-bc4d-fcb97a91aea8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
