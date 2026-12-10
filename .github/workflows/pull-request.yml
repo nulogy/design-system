@@ -12,6 +12,8 @@ on:
 env:
   # Install @nulogy/tokens + @nulogy/icons from GitHub Packages
   GITHUB_NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  # pnpm 12 ignores env-var tokens in the project .npmrc; pass auth via its env var instead
+  pnpm_config__auth: '{"https://npm.pkg.github.com":{"@nulogy":{"authToken":"${GITHUB_NPM_AUTH_TOKEN}"}}}'
 
 jobs:
   build:
