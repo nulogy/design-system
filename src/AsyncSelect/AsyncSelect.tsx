@@ -133,11 +133,7 @@ const AsyncSelect = forwardRef(
             menuPosition={menuPosition}
             onInputChange={onInputChange}
             components={{
-              Option: (props) => (
-                <SelectOption variant={variant} {...props}>
-                  {props.children}
-                </SelectOption>
-              ),
+              Option: (props) => <SelectOption {...props}>{props.children}</SelectOption>,
               Control: SelectControl,
               MultiValue: SelectMultiValue,
               ClearIndicator: SelectClearIndicator,

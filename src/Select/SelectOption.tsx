@@ -55,7 +55,7 @@ export interface SelectOptionProps<
 > extends OptionProps<Option, IsMulti, Group> {}
 
 export function SelectOption<
-  Option extends NDSOption = NDSOption,
+  Option = NDSOption,
   IsMulti extends boolean = boolean,
   Group extends GroupBase<Option> = GroupBase<Option>,
 >(props: SelectOptionProps<Option, IsMulti, Group>) {

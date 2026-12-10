@@ -34,10 +34,6 @@ export function parseTime(value: string | undefined | null): TimeParts | null {
   return { hour, minute, second };
 }
 
-export function isValidTimeString(value: string | undefined | null): boolean {
-  return parseTime(value) !== null;
-}
-
 // Forgiving parse — used for free-typed masked input on commit.
 // Splits on ":" (or chunks a bare digit run into pairs), then reads each field positionally:
 // a "-" placeholder is the empty digit in its own column, so "1-" is a filled tens column and
@@ -254,11 +250,6 @@ export function prevIndex(i: number, len: number): number {
   return wrapIndex(i - 1, len);
 }
 
-export function valueToIndex(value: number, options: number[]): number {
-  const idx = options.indexOf(value);
-  return idx >= 0 ? idx : clampIndex(value, options.length);
-}
-
 export function indexToValue(index: number, options: number[]): number {
   return options[clampIndex(index, options.length)];
 }
@@ -271,7 +262,7 @@ export function scrollTopToIndex(scrollTop: number, cellHeight: number, len: num
   return clampIndex(Math.round(scrollTop / cellHeight), len);
 }
 
-export function resolveInitialIndices(value: string | undefined | null, _options: TimeOptions = {}): TimeIndices {
+export function resolveInitialIndices(value: string | undefined | null): TimeIndices {
   const parts = parseTime(value);
   if (!parts) return { hourIndex: 0, minuteIndex: 0, secondIndex: 0 };
   return {
