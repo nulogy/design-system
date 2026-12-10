@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { styled } from "styled-components";
 import { space } from "styled-system";
+import { noop } from "../utils/noop";
 import type { Columns, RowBorder, RowType } from "./Table.types";
 import TableBody from "./TableBody";
 import TableFoot from "./TableFoot";
@@ -40,8 +41,8 @@ function BaseTable<ColumnMetaData>({
   rowHovers = true,
   compact = false,
   stickyHeader = false,
-  onRowMouseEnter = () => {},
-  onRowMouseLeave = () => {},
+  onRowMouseEnter = noop,
+  onRowMouseLeave = noop,
   columns,
   rows,
   id,

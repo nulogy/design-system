@@ -178,7 +178,7 @@ const ScrollTimePicker = forwardRef<HTMLInputElement, ScrollTimePickerProps>(
     // instantly reopen the panel we just closed. Cleared once, in handleInputFocus.
     const suppressReopenRef = useRef(false);
     const [rawInput, setRawInput] = useState<string>(committedValue);
-    const [draft, setDraft] = useState<TimeIndices>(() => resolveInitialIndices(committedValue, timeOptions));
+    const [draft, setDraft] = useState<TimeIndices>(() => resolveInitialIndices(committedValue));
     const draftRef = useRef(draft);
     draftRef.current = draft;
 
@@ -281,7 +281,7 @@ const ScrollTimePicker = forwardRef<HTMLInputElement, ScrollTimePickerProps>(
         const seedValue = parts
           ? formatTime(parts, timeOptions)
           : committedValue || formatTime(dateToTimeParts(new Date(), timeOptions), timeOptions);
-        setDraft(resolveInitialIndices(seedValue, timeOptions));
+        setDraft(resolveInitialIndices(seedValue));
       },
       [committedValue, timeOptions],
     );
@@ -386,9 +386,9 @@ const ScrollTimePicker = forwardRef<HTMLInputElement, ScrollTimePickerProps>(
       if (committedValue !== lastCommittedRef.current) {
         lastCommittedRef.current = committedValue;
         setRawInput(committedValue);
-        setDraft(resolveInitialIndices(committedValue, timeOptions));
+        setDraft(resolveInitialIndices(committedValue));
       }
-    }, [committedValue, timeOptions]);
+    }, [committedValue]);
 
     // Open-on-focus, unless this focusin is the programmatic refocus after Escape / Enter-in-column
     // (guarded), which must not reopen the panel it just closed.

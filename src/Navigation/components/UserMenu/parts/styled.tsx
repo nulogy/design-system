@@ -21,9 +21,6 @@ const baseUserMenuItemStyles = (theme: DefaultNDSThemeType, isMobile?: boolean) 
     },
   }),
   ...(isMobile && {
-    "&:hover": {
-      // No background or color change on hover for mobile
-    },
     "&:focus": {
       backgroundColor: "transparent", // Ensure no background change
       color: theme.colors.darkBlue,
