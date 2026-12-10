@@ -23,6 +23,12 @@ gh auth refresh -h github.com -s read:packages   # one-time
 export GITHUB_NPM_AUTH_TOKEN=$(gh auth token)     # add to your shell profile
 ```
 
+> **pnpm 12+** ignores environment variables in a project-level `.npmrc` auth line. Drop the `_authToken` line from the project `.npmrc` and pass the token through pnpm's config env var instead (also in your shell profile, after the line above):
+>
+> ```sh
+> export pnpm_config__auth='{"https://npm.pkg.github.com":{"@nulogy":{"authToken":"${GITHUB_NPM_AUTH_TOKEN}"}}}'
+> ```
+
 Then add the package and its peer dependencies (React, ReactDOM, styled-components v6 and `@nulogy/icons` v4) with your package manager, e.g.:
 
 ```sh
