@@ -40,13 +40,14 @@ pnpm fix
 ## Architecture
 
 ### Stack
-- **React** ^16.10.2–<19.0.0 (currently targeting React 18 readiness)
+- **React** >=16.10.2 <20 (peer range; developed against React 19)
 - **styled-components** v6 + **styled-system** for prop-based spacing/layout
 - **@nulogy/tokens** — design tokens (colors, spacing, typography, radii, shadows)
 - **@nulogy/icons** — Material Icons wrapper
 - **@radix-ui** — accessible primitives (Tooltip, NavigationMenu)
+- **@floating-ui/react** — positioning (Popper, DropdownMenu)
 - **i18next / react-i18next** — internationalization
-- **Vitest** + **React Testing Library** — unit tests
+- **Vitest** — unit tests for pure utilities; Storybook `play()` tests run via Vitest + Playwright
 - **Storybook 10** — component documentation and visual testing via Chromatic
 
 ### Provider System
@@ -88,7 +89,7 @@ Test IDs must be preserved across refactors to avoid breaking downstream consumi
 
 ## Before Committing
 
-Always run `pnpm check && pnpm test` before creating a commit. The pre-push hook enforces this, so failing to run it locally will block the push. Run `pnpm fix` first to auto-correct any lint or formatting issues.
+Always run `pnpm check && pnpm test` before creating a commit. The pre-push hook runs `mise run check` (types + lint), so a failing check will block the push; tests are only enforced by CI. Run `pnpm fix` first to auto-correct any lint or formatting issues.
 
 ## Releases & Commits
 
