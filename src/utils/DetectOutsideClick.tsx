@@ -1,10 +1,18 @@
 import React from "react";
 
+type ClickRef = Node | React.RefObject<Node | null> | null | undefined;
+
+type DetectOutsideClickProps = {
+  onClick: (e: MouseEvent | TouchEvent) => void;
+  clickRef: ClickRef | ClickRef[];
+  children?: React.ReactNode;
+};
+
 /**
  * @deprecated use `useClickOutside` instead
  */
-export default class DetectOutsideClick extends React.Component {
-  constructor(props) {
+export default class DetectOutsideClick extends React.Component<DetectOutsideClickProps> {
+  constructor(props: DetectOutsideClickProps) {
     super(props);
 
     this.handleOutsideClick = this.handleOutsideClick.bind(this);
@@ -20,23 +28,25 @@ export default class DetectOutsideClick extends React.Component {
     document.removeEventListener("touchstart", this.handleOutsideClick);
   }
 
-  handleOutsideClick(e) {
+  handleOutsideClick(e: MouseEvent | TouchEvent) {
     const { onClick, clickRef } = this.props;
     const clickRefs = Array.isArray(clickRef) ? clickRef : [clickRef];
+    const target = e.target as Node;
 
     if (clickRefs.every(clickedOutsideRef)) {
       onClick(e);
     }
 
-    function clickedOutsideRef(ref) {
+    function clickedOutsideRef(ref: ClickRef) {
       if (ref) {
-        if (ref.contains) {
-          return !ref.contains(e.target) && ref !== e.target;
+        if ("contains" in ref) {
+          return !ref.contains(target) && ref !== target;
         }
         if (ref.current) {
-          return ref !== e.target && !ref.current.contains(e.target);
+          return !ref.current.contains(target);
         }
       }
+      return false;
     }
   }
 

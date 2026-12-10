@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "styled-components";
-import convertPxToNumber from "./convertPxToNumber";
+import type { DefaultNDSThemeType } from "../theme";
 
-const xlargeBreakpoint = (theme) => convertPxToNumber(theme.breakpoints.extraLarge);
-const largeBreakpoint = (theme) => convertPxToNumber(theme.breakpoints.large);
-const mediumBreakpoint = (theme) => convertPxToNumber(theme.breakpoints.medium);
-const smallBreakpoint = (theme) => convertPxToNumber(theme.breakpoints.small);
-const xSmallBreakpoint = (theme) => convertPxToNumber(theme.breakpoints.extraSmall);
+const xlargeBreakpoint = (theme: DefaultNDSThemeType) => parseFloat(theme.breakpoints.extraLarge);
+const largeBreakpoint = (theme: DefaultNDSThemeType) => parseFloat(theme.breakpoints.large);
+const mediumBreakpoint = (theme: DefaultNDSThemeType) => parseFloat(theme.breakpoints.medium);
+const smallBreakpoint = (theme: DefaultNDSThemeType) => parseFloat(theme.breakpoints.small);
+const xSmallBreakpoint = (theme: DefaultNDSThemeType) => parseFloat(theme.breakpoints.extraSmall);
 
-export const getWindowDimensionInfo = (width, height, theme) => ({
+export const getWindowDimensionInfo = (width: number | null, height: number | null, theme: DefaultNDSThemeType) => ({
   width,
   height,
   widthBreakpoints: {

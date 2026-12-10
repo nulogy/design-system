@@ -15,7 +15,6 @@ import {
   formatTime,
   indexToScrollTop,
   indexToValue,
-  isValidTimeString,
   maskPlaceholder,
   nextIndex,
   normalizeValueProp,
@@ -26,7 +25,6 @@ import {
   renderFields,
   resolveInitialIndices,
   scrollTopToIndex,
-  valueToIndex,
   wrapIndex,
 } from "./ScrollTimePicker.utils";
 
@@ -54,14 +52,6 @@ describe("parseTime (strict)", () => {
     expect(parseTime("24:00")).toBeNull();
     expect(parseTime("12:60")).toBeNull();
     expect(parseTime("aa:bb")).toBeNull();
-  });
-});
-
-describe("isValidTimeString", () => {
-  it("is true for valid strings and false otherwise", () => {
-    expect(isValidTimeString("09:30")).toBe(true);
-    expect(isValidTimeString("24:00")).toBe(false);
-    expect(isValidTimeString("")).toBe(false);
   });
 });
 
@@ -305,11 +295,9 @@ describe("index math", () => {
     expect(nextIndex(23, 24)).toBe(0);
     expect(prevIndex(0, 24)).toBe(23);
   });
-  it("maps value <-> index and clamps out of range", () => {
+  it("maps index -> value", () => {
     const minutes = buildMinuteOptions();
-    expect(valueToIndex(32, minutes)).toBe(32);
     expect(indexToValue(32, minutes)).toBe(32);
-    expect(valueToIndex(99, minutes)).toBe(59);
   });
 });
 
@@ -327,26 +315,26 @@ describe("scroll math", () => {
 
 describe("resolveInitialIndices", () => {
   it("resolves a HH:mm value", () => {
-    expect(resolveInitialIndices("09:32", { showSeconds: false })).toEqual({
+    expect(resolveInitialIndices("09:32")).toEqual({
       hourIndex: 9,
       minuteIndex: 32,
       secondIndex: 0,
     });
   });
   it("resolves a HH:mm:ss value", () => {
-    expect(resolveInitialIndices("23:59:59", { showSeconds: true })).toEqual({
+    expect(resolveInitialIndices("23:59:59")).toEqual({
       hourIndex: 23,
       minuteIndex: 59,
       secondIndex: 59,
     });
   });
   it("falls back to zeros for empty / invalid", () => {
-    expect(resolveInitialIndices("", { showSeconds: false })).toEqual({
+    expect(resolveInitialIndices("")).toEqual({
       hourIndex: 0,
       minuteIndex: 0,
       secondIndex: 0,
     });
-    expect(resolveInitialIndices("bad", { showSeconds: false })).toEqual({
+    expect(resolveInitialIndices("bad")).toEqual({
       hourIndex: 0,
       minuteIndex: 0,
       secondIndex: 0,

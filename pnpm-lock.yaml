@@ -311,9 +311,6 @@ importers:
       '@testing-library/react':
         specifier: ^16.0.0
         version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@types/css-mediaquery':
-        specifier: ^0.1.4
-        version: 0.1.4
       '@types/deep-equal':
         specifier: ^1.0.4
         version: 1.0.4
@@ -341,9 +338,6 @@ importers:
       concurrently:
         specifier: ^9.2.0
         version: 9.2.1
-      css-mediaquery:
-        specifier: ^0.1.2
-        version: 0.1.2
       graphql:
         specifier: 16.13.2
         version: 16.13.2
@@ -2030,9 +2024,6 @@ packages:
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
-  '@types/css-mediaquery@0.1.4':
-    resolution: {integrity: sha512-DZyHAz716ZUctpqkUU2COwUoZ4gI6mZK2Q1oIz/fvNS6XHVpKSJgDnE7vRxZUBn9vjJHDVelCVW0dkshKOLFsA==}
-
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
 
@@ -2589,9 +2580,6 @@ packages:
   css-color-keywords@1.0.0:
     resolution: {integrity: sha512-FyyrDHZKEjXDpNJYvVsV960FiqQyXc/LlYmsxl2BcdMb2WPx0OGRVgTg55rPSyLSNMqP52R9r8geSp7apN3Ofg==}
     engines: {node: '>=4'}
-
-  css-mediaquery@0.1.2:
-    resolution: {integrity: sha512-COtn4EROW5dBGlE/4PiKnh6rZpAPxDeFLaEEwt4i10jpDMFt2EhQGS79QmmrO+iKCHv0PU/HrOWEhijFd1x99Q==}
 
   css-to-react-native@3.2.0:
     resolution: {integrity: sha512-e8RKaLXMOFii+02mOlqwjbD00KSEKqblnpO9e++1aXS1fPQOpS1YoqdVHBqPjHNoxeF2mimzVqawm2KCbEdtHQ==}
@@ -6095,8 +6083,6 @@ snapshots:
       '@types/deep-eql': 4.0.2
       assertion-error: 2.0.1
 
-  '@types/css-mediaquery@0.1.4': {}
-
   '@types/deep-eql@4.0.2': {}
 
   '@types/deep-equal@1.0.4': {}
@@ -6614,8 +6600,6 @@ snapshots:
       type-fest: 1.4.0
 
   css-color-keywords@1.0.0: {}
-
-  css-mediaquery@0.1.2: {}
 
   css-to-react-native@3.2.0:
     dependencies:

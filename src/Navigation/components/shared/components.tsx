@@ -120,11 +120,6 @@ export const NavigationMenuLink = styled(RadixNavigationMenu.Link).withConfig({ 
   addStyledProps,
 );
 
-export const NavigationMenuIconLink = styled(NavigationMenuLink)(({ theme }) => ({
-  paddingRight: theme.space.x1,
-  borderRadius: theme.radii.rounded,
-}));
-
 export const NavigationMenuIconTrigger = styled(NavigationMenuTrigger)(({ theme }) => ({
   padding: theme.space.x1,
   borderRadius: theme.radii.rounded,

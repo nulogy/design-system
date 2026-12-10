@@ -11,7 +11,3 @@ export const useLocale = (locale?: string) => {
   }
   return locale ? { locale } : context;
 };
-
-export const LocaleContextProvider = ({ locale, children }: { locale: string; children: React.ReactNode }) => {
-  return <LocaleContext.Provider value={{ locale }}>{children}</LocaleContext.Provider>;
-};

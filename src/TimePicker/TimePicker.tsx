@@ -11,6 +11,7 @@ import { type ComponentVariant, useComponentVariant } from "../NDSProvider/Compo
 import { LocaleContext } from "../NDSProvider/LocaleContext";
 import { DetectOutsideClick } from "../utils";
 import { localizedFormat } from "../utils/localized-date-fns";
+import { noop } from "../utils/noop";
 import { InlineValidation } from "../Validation";
 import TimePickerDropdown from "./TimePickerDropdown";
 import TimePickerInput from "./TimePickerInput";
@@ -138,13 +139,13 @@ const TimePicker = forwardRef<any, TimePickerProps>(
       maxTime,
       defaultValue = "",
       onInputChange,
-      onBlur = () => {},
-      onFocus = () => {},
+      onBlur = noop,
+      onFocus = noop,
       errorMessage,
       errorList,
       labelText,
       placeholder = DEFAULT_PLACEHOLDER,
-      onClick = () => {},
+      onClick = noop,
       onChange,
       "aria-label": ariaLabel,
       value,
