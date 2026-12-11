@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0 # INTENTIONAL!
 
       - name: Setup mise
-        uses: jdx/mise-action@v5.5.0
+        uses: jdx/mise-action@v5.6.0
 
       - name: Get pnpm store directory
         shell: bash
