@@ -1,0 +1,61 @@
+src/ScrollTimePicker/ScrollTimePicker.tsx
+  s_6bb83e6d029889::t_49adacc0a1ef15 181,284,389
+  s_6bb83e6d029889::t_c7a4c062879109 391
+src/utils/datePickerLocales.ts
+  s_6bb83e6d029889::t_797b6105cfe970 4-8
+  s_6bb83e6d029889::t_09aef4f2df55de 1-3
+src/Select/SelectOption.tsx
+  s_6bb83e6d029889::t_88ded9068f9713 58
+src/utils/DetectOutsideClick.tsx
+  s_6bb83e6d029889::t_6832878d957524 1-58
+src/utils/useWindowDimensions.spec.ts
+  s_6bb83e6d029889::t_afb3a1fc787628 1-156
+src/ScrollTimePicker/ScrollTimePicker.utils.spec.ts
+  s_6bb83e6d029889::t_49adacc0a1ef15 298,318,325,332,337
+src/AsyncSelect/AsyncSelect.tsx
+  s_6bb83e6d029889::t_1fdca5190d5b66 135
+src/AsyncSelect/AsyncSelectComponents.tsx
+  s_6bb83e6d029889::t_88ded9068f9713 2,4-12,31
+  s_6bb83e6d029889::t_93090f7ed07c13 28
+src/Table/Table.mock-utils.ts
+  s_6bb83e6d029889::t_09aef4f2df55de 1-58
+src/Table/BaseTable.tsx
+  s_6bb83e6d029889::t_93090f7ed07c13 4,44-45
+src/ScrollTimePicker/ScrollTimePicker.utils.ts
+  s_6bb83e6d029889::t_49adacc0a1ef15 265
+src/Table/StatefulTable.tsx
+  s_6bb83e6d029889::t_93090f7ed07c13 4,73-74,78
+src/utils/useWindowDimensions.ts
+  s_6bb83e6d029889::t_09aef4f2df55de 1-57
+src/Tooltip/animations.ts
+  s_6bb83e6d029889::t_b77d092566e37c 1-45
+src/Tooltip/components/TooltipComponents.tsx
+  s_6bb83e6d029889::t_b77d092566e37c 3,8
+  s_6bb83e6d029889::t_93090f7ed07c13 7,29
+src/TimePicker/TimePicker.tsx
+  s_6bb83e6d029889::t_93090f7ed07c13 14,142-143,148
+src/MiniTooltip/index.tsx
+  s_6bb83e6d029889::t_b77d092566e37c 4-5
+src/utils/subset.ts
+  s_6bb83e6d029889::t_aa92c44520ffa4 19
+  s_6bb83e6d029889::t_09aef4f2df55de 3,13,15,17-18,20
+  s_6bb83e6d029889::t_c3300ad323c865 4-5,7-10
+  s_6bb83e6d029889::t_4033e853fc3813 6
+  s_6bb83e6d029889::t_24ca31442a4deb 1-2,12,14,16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d70f691e925c8c1c8377a804625f199082725e87",
+  "prompts": {},
+  "sessions": {
+    "s_6bb83e6d029889": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac1a6ee4-6d70-4c00-bcfd-881005ce75c7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
