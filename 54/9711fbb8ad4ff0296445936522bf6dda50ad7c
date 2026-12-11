@@ -1,0 +1,19 @@
+src/AsyncSelect/AsyncSelect.tsx
+  s_6bb83e6d029889::t_c797bd47e2edea 53,93,137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "549711fbb8ad4ff0296445936522bf6dda50ad7c",
+  "prompts": {},
+  "sessions": {
+    "s_6bb83e6d029889": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac1a6ee4-6d70-4c00-bcfd-881005ce75c7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
