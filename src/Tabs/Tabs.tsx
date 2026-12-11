@@ -99,7 +99,6 @@ function Tabs(props: TabsProps) {
 
   return (
     <Box position="relative">
-      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <FocusManager refs={tabRefs.current as any} defaultFocusedIndex={selectedIndex}>
         {({ focusedIndex, setFocusedIndex, handleArrowNavigation }) => (
           <TabScrollIndicators tabRefs={tabRefs.current} tabContainerRef={tabContainerRef}>

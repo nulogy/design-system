@@ -1,6 +1,7 @@
 import propTypes from "@styled-system/prop-types";
 import { Component } from "react";
 import { Pagination } from "../Pagination";
+import { noop } from "../utils/noop";
 import { pick } from "../utils/subset";
 import { addExpandableControl } from "./addExpandableControl";
 import { addSelectableControl } from "./addSelectableControl";
@@ -69,12 +70,12 @@ class StatefulTable<ColumnMetaData> extends Component<StatefulTableProps<ColumnM
     compact: false,
     className: undefined,
     stickyHeader: false,
-    onRowMouseEnter: () => {},
-    onRowMouseLeave: () => {},
+    onRowMouseEnter: noop,
+    onRowMouseLeave: noop,
     hasSelectableRows: false,
     selectedRows: [],
     isHeaderSelected: false,
-    onRowExpansionChange: () => {},
+    onRowExpansionChange: noop,
     selectAllAriaLabel: undefined,
     deselectAllAriaLabel: undefined,
     /* PM support only */

@@ -1,9 +1,11 @@
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as React from "react";
-import { keyframes, styled, useTheme } from "styled-components";
+import { styled, useTheme } from "styled-components";
 import type { MaxWidthProps } from "styled-system";
 import { maxWidth, space } from "styled-system";
 import { excludeStyledProps } from "../../StyledProps";
+import { noop } from "../../utils/noop";
+import { slideDownAndFade, slideLeftAndFade, slideRightAndFade, slideUpAndFade } from "../animations";
 
 // A helper hook to determine if the device supports hover
 function useHasHover() {
@@ -24,7 +26,7 @@ type TooltipTriggerContextType = {
 const TooltipTriggerContext = React.createContext<TooltipTriggerContextType>({
   supportMobileTap: false,
   open: false,
-  setOpen: () => {},
+  setOpen: noop,
 });
 
 const TooltipProvider = TooltipPrimitive.Provider;
@@ -87,50 +89,6 @@ const TooltipTrigger = React.forwardRef<
 });
 
 TooltipTrigger.displayName = TooltipPrimitive.Trigger.displayName;
-
-const slideUpAndFade = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-`;
-
-const slideRightAndFade = keyframes`
-  from {
-    opacity: 0;
-    transform: translateX(-2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-`;
-
-const slideDownAndFade = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(-2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-`;
-
-const slideLeftAndFade = keyframes`
-  from {
-    opacity: 0;
-    transform: translateX(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-`;
 
 // `styled(TooltipPrimitive.Content)` has a component (non-string) target, so
 // NDSProvider's global `shouldForwardProp` forwards every prop — leaking

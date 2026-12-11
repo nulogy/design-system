@@ -93,7 +93,6 @@ const AsyncSelect = forwardRef(
     const theme = useTheme();
     const spaceProps = getSubset(props, propTypes.space);
     const error = !!(errorMessage || errorList);
-    const componentVariant = useComponentVariant(variant);
     noOptionsMessage ||= () => t("no options");
 
     return (
@@ -133,11 +132,7 @@ const AsyncSelect = forwardRef(
             menuPosition={menuPosition}
             onInputChange={onInputChange}
             components={{
-              Option: (props) => (
-                <SelectOption variant={componentVariant} {...props}>
-                  {props.children}
-                </SelectOption>
-              ),
+              Option: (props) => <SelectOption {...props}>{props.children}</SelectOption>,
               Control: SelectControl,
               MultiValue: SelectMultiValue,
               ClearIndicator: SelectClearIndicator,
