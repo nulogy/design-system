@@ -50,6 +50,7 @@ const AsyncSelect = forwardRef(
   <Option, IsMulti extends boolean, Group extends GroupBase<Option>>(
     {
       autocomplete,
+      variant: variantProp,
       labelText,
       required,
       requirementText,
@@ -89,11 +90,10 @@ const AsyncSelect = forwardRef(
       | null,
   ) => {
     const { t } = useTranslation();
-    const variant = useComponentVariant();
+    const variant = useComponentVariant(variantProp);
     const theme = useTheme();
     const spaceProps = getSubset(props, propTypes.space);
     const error = !!(errorMessage || errorList);
-    const componentVariant = useComponentVariant(variant);
     noOptionsMessage ||= () => t("no options");
 
     return (
@@ -134,7 +134,7 @@ const AsyncSelect = forwardRef(
             onInputChange={onInputChange}
             components={{
               Option: (props) => (
-                <SelectOption variant={componentVariant} {...props}>
+                <SelectOption variant={variant} {...props}>
                   {props.children}
                 </SelectOption>
               ),
