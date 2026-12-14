@@ -23,7 +23,7 @@ export default defineConfig({
   plugins: [
     react(),
     storybookTest({
-      configDir: resolve(__dirname, ".storybook"),
+      configDir: resolve(import.meta.dirname, ".storybook"),
     }),
   ],
   test: {
@@ -34,6 +34,6 @@ export default defineConfig({
       headless: true,
       instances: [{ browser: "chromium" }],
     },
-    setupFiles: [resolve(__dirname, ".storybook/vitest.setup.ts")],
+    setupFiles: [resolve(import.meta.dirname, ".storybook/vitest.setup.ts")],
   },
 });
