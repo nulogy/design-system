@@ -1,8 +1,5 @@
 [tools]
-# Pinned to 24.15.0: Node 24.16.0 hangs/fails during `playwright install`
-# (browser download), breaking CI and local test setup. Revisit when a newer
-# Node 24.x resolves the Playwright download regression.
-node = "24.15.0"
+node = "26"
 
 [settings]
 # This must be enabled to make the hooks work
@@ -59,8 +56,4 @@ run = "pnpm test:storybook"
 
 [tasks.ci]
 description = "Run the full CI pipeline"
-depends = [
-  "build:verify",
-  "check",
-  "test"
-]
+depends = ["build:verify", "check", "test"]
