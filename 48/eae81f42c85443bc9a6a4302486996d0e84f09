@@ -1,0 +1,19 @@
+src/Tokens/Tokens.story.tsx
+  s_2a77dc8f3a7201::t_faf27014110758 1,57,66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "48eae81f42c85443bc9a6a4302486996d0e84f09",
+  "prompts": {},
+  "sessions": {
+    "s_2a77dc8f3a7201": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8d07ed20-f1a2-4d9a-b601-79ee25fe4cc2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
