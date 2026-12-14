@@ -42,6 +42,7 @@ src/utils/subset.ts
   s_6bb83e6d029889::t_c3300ad323c865 4-5,7-10
   s_6bb83e6d029889::t_4033e853fc3813 6
   s_6bb83e6d029889::t_24ca31442a4deb 1-2,12,14,16
+  s_6bb83e6d029889::t_7258ca7f788475 11
 ---
 {
   "schema_version": "authorship/3.0.0",
