@@ -1,0 +1,19 @@
+pnpm-lock.yaml
+  s_2a77dc8f3a7201::t_3a245a74d55ab3 289,292,295,1027-1031,1059-1061,1764-1765,1768,1778-1779,1784-1785,1790-1791,1796-1797,1800,1808-1809,1812,5415-5417,5420,5452-5455,5966,5976,5980,5982,6004,6009,6015,6023,6026,6047,6063,6066,6081,6099,6110,8254-8258
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d4968de374469ad7368e4224ec448abbed395c66",
+  "prompts": {},
+  "sessions": {
+    "s_2a77dc8f3a7201": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8d07ed20-f1a2-4d9a-b601-79ee25fe4cc2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
