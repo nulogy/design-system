@@ -47,8 +47,8 @@ export default defineConfig({
   },
   build: {
     emptyOutDir: false,
-    rollupOptions: {
-      input: resolve(__dirname, "src/index.ts"),
+    rolldownOptions: {
+      input: resolve(import.meta.dirname, "src/index.ts"),
       external,
       preserveEntrySignatures: "strict",
       output: [
@@ -81,6 +81,6 @@ export default defineConfig({
     globals: false,
     include: ["**/*.spec.tsx", "**/*.spec.ts"],
     exclude: ["**/node_modules/**", "**/cypress/**", "**/dist/**"],
-    setupFiles: [resolve(__dirname, "spec/support/vitestAutoCleanup.ts")],
+    setupFiles: [resolve(import.meta.dirname, "spec/support/vitestAutoCleanup.ts")],
   },
 });
