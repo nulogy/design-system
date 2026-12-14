@@ -1,3 +1,10 @@
+## [20.1.5](https://github.com/nulogy/design-system/compare/v20.1.4...v20.1.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* honour variant prop in AsyncSelect ([72786c6](https://github.com/nulogy/design-system/commit/72786c64bfe6808cbad9ab623f7d2d022bbcbd8c))
+
 ## [20.1.4](https://github.com/nulogy/design-system/compare/v20.1.3...v20.1.4) (2026-12-14)
 
 
