@@ -1,0 +1,19 @@
+.github/workflows/pull-request.yml
+  s_b16a7e321b0098::t_d80ab1b1ef8b51 11-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "732731072b7e0151c23669dd5f2cebd46bea14d7",
+  "prompts": {},
+  "sessions": {
+    "s_b16a7e321b0098": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "beba1beb-409b-462c-809a-62c81dd6c472",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
