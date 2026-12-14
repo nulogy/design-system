@@ -8,6 +8,14 @@ on:
       - main
       - next
       - beta
+  # Actions caches are scoped to the ref that saved them, and a PR can only
+  # restore its own caches or its base branch's. Running on push to the base
+  # branches saves the pnpm store and Playwright caches where every PR can read them.
+  push:
+    branches:
+      - main
+      - next
+      - beta
 
 env:
   # Install @nulogy/tokens + @nulogy/icons from GitHub Packages
