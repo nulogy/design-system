@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useTheme } from "styled-components";
 import { Box, Flex, Heading3, Text } from "..";
 
@@ -53,7 +54,7 @@ export const LineHeights = () => {
   return (
     <Box maxWidth="500px">
       {Object.keys(theme.lineHeights).map((lineHeight) => (
-        <>
+        <Fragment key={lineHeight}>
           <Heading3>{lineHeight}</Heading3>
           <Box mb="x1">
             <Text lineHeight={lineHeight}>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Text>
@@ -62,7 +63,7 @@ export const LineHeights = () => {
               parturient montes, nascetur ridiculus mus.
             </Text>
           </Box>
-        </>
+        </Fragment>
       ))}
     </Box>
   );
