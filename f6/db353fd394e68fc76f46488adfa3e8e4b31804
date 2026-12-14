@@ -1,0 +1,14 @@
+mise.toml
+  h_e15d085370a827 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f6db353fd394e68fc76f46488adfa3e8e4b31804",
+  "prompts": {},
+  "humans": {
+    "h_e15d085370a827": {
+      "author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
