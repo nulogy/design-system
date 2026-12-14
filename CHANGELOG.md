@@ -1,3 +1,10 @@
+## [20.1.4](https://github.com/nulogy/design-system/compare/v20.1.3...v20.1.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* **storybook:** add keys to Line Heights story fragments ([fa58314](https://github.com/nulogy/design-system/commit/fa58314b67a835f0d30bde88112b5673e937ae1b))
+
 ## [20.1.3](https://github.com/nulogy/design-system/compare/v20.1.2...v20.1.3) (2026-12-09)
 
 
