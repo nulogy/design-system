@@ -221,8 +221,8 @@ importers:
         specifier: ^1.8.8
         version: 1.8.8
       '@types/styled-system':
-        specifier: 5.1.25
-        version: 5.1.25
+        specifier: 5.1.26
+        version: 5.1.26
       date-fns:
         specifier: ^3.6.0
         version: 3.6.0
@@ -2006,8 +2006,8 @@ packages:
   '@types/resolve@1.20.6':
     resolution: {integrity: sha512-A4STmOXPhMUtHH+S6ymgE2GiBSMqf4oTvcQZMcHzokuTLVYzXTB8ttjcgxOVaAp2lGwEdzZ0J+cRbbeevQj1UQ==}
 
-  '@types/styled-system@5.1.25':
-    resolution: {integrity: sha512-B1oyjE4oeAbVnkigcB0WqU2gPFuTwLV/KkLa/uJZWFB9JWVKq1Fs0QwodZXZ9Sq6cb9ngY4kDqRY/dictIchjA==}
+  '@types/styled-system@5.1.26':
+    resolution: {integrity: sha512-2fwDQ/UPg6Tpnwm+nRJg9CNUQWoW666X+WJcn2vRDmKvdSAjZX7kxnGz/zUUSfwV7Aar9qXDPLyWf+9be/Ksxw==}
 
   '@typescript/typescript-aix-ppc64@7.0.2':
     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
@@ -6291,7 +6291,7 @@ snapshots:
 
   '@types/resolve@1.20.6': {}
 
-  '@types/styled-system@5.1.25':
+  '@types/styled-system@5.1.26':
     dependencies:
       csstype: 3.2.3
 
