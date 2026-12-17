@@ -122,7 +122,7 @@
     "debounce": "^3.0.0",
     "deep-equal": "^2.2.1",
     "framer-motion": "^12.38.0",
-    "i18next": "^26.0.3",
+    "i18next": "^27.2.12",
     "polished": "4.3.1",
     "react-datepicker": "^9.1.0",
     "react-fast-compare": "^3.2.0",
