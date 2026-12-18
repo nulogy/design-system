@@ -1,0 +1,19 @@
+vite.config.ts
+  s_fe0826b92506a8::t_3c34f75bf697c5 31,47-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "79cd021920ae32c629f272a718c33aca72e71090",
+  "prompts": {},
+  "sessions": {
+    "s_fe0826b92506a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0b9ed7e-16ea-4a0e-bdf0-a6b45813dbb9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
