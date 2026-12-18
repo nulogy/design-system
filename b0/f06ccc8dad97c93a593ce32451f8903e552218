@@ -1,0 +1,19 @@
+MIGRATION.md
+  s_8a9c185fd101af::t_66ffc2b2d54caf 3-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b0f06ccc8dad97c93a593ce32451f8903e552218",
+  "prompts": {},
+  "sessions": {
+    "s_8a9c185fd101af": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edd07669-4a04-4e41-a8b0-7e388b2175e7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
