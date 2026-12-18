@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef } from "react";
 import { action } from "storybook/actions";
 import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
-import { Button } from "../..";
+import { Button, NDSProvider } from "../..";
 import { DatePicker, type DatePickerHandle } from "../index";
 
 const selectedDateExamples = [
@@ -52,6 +52,15 @@ export const Default: Story = {
       await waitFor(() => expect(calendar()).not.toBeInTheDocument());
       await expect(canvas.getByLabelText("select a date")).toHaveValue("2019-Jan-02");
       await expect(canvas.getByLabelText("select a date")).toHaveFocus();
+    });
+    await step("re-picking the selected day restores half-typed text", async () => {
+      const input = canvas.getByLabelText("select a date");
+      await userEvent.click(input);
+      await findCalendar();
+      await userEvent.type(input, "x");
+      await userEvent.click(screen.getByRole("button", { name: /January 2nd, 2019/ }));
+      await waitFor(() => expect(calendar()).not.toBeInTheDocument());
+      await expect(input).toHaveValue("2019-Jan-02");
     });
   },
 };
@@ -234,7 +243,8 @@ export const TypingADate: Story = {
     selected: selectedDateExamples[0],
     onChange: fn(),
     onInputChange: fn(),
-    inputProps: { labelText: "Expiry Date" },
+    onBlur: fn(),
+    inputProps: { labelText: "Expiry Date", onChange: fn(), onBlur: fn() },
   },
   play: async ({ args, canvasElement, step }) => {
     const canvas = within(canvasElement);
@@ -263,6 +273,11 @@ export const TypingADate: Story = {
       await userEvent.tab();
       await expect(input).toHaveValue("2019-Apr-30");
       await expect(calendar()).not.toBeInTheDocument();
+    });
+    await step("inputProps handlers run alongside the picker's own", async () => {
+      await expect(args.inputProps?.onChange).toHaveBeenCalled();
+      await expect(args.inputProps?.onBlur).toHaveBeenCalledTimes(1);
+      await expect(args.onBlur).toHaveBeenCalledTimes(1);
     });
   },
 };
@@ -300,10 +315,32 @@ export const KeyboardToggleAndDismiss: Story = {
         await expect(button).toHaveAttribute("tabindex", "-1");
       }
     });
+    await step("Escape reverts invalid text while the calendar is closed", async () => {
+      await userEvent.keyboard("{Enter}");
+      await waitFor(() => expect(calendar()).not.toBeInTheDocument());
+      await userEvent.type(input, "xyz");
+      await userEvent.keyboard("{Escape}");
+      await expect(input).toHaveValue("2019-Jan-01");
+      await expect(calendar()).not.toBeInTheDocument();
+    });
     await step("clicking outside dismisses the calendar", async () => {
+      await userEvent.keyboard("{Enter}");
+      await findCalendar();
       await userEvent.click(document.body);
       await waitFor(() => expect(calendar()).not.toBeInTheDocument());
     });
+  },
+};
+
+export const TouchVariant = {
+  render: () => (
+    <NDSProvider variant="touch">
+      <DatePicker selected={new Date(2019, 0, 1)} inputProps={{ labelText: "Expiry Date" }} />
+    </NDSProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByLabelText("select a date");
+    await expect(input.getBoundingClientRect().width).toBe(280);
   },
 };
 
