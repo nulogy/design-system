@@ -90,6 +90,7 @@ export function initI18n() {
     defaultNS: "nds",
     resources,
     lng: "en_US",
+    fallbackLng: "en_US",
 
     keySeparator: false, // we do not use keys in form messages.welcome
 
