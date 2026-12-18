@@ -40,7 +40,7 @@ pnpm fix
 ## Architecture
 
 ### Stack
-- **React** >=16.10.2 <20 (peer range; developed against React 19)
+- **React** >=18 <20 (peer range; developed against React 19)
 - **styled-components** v6 + **styled-system** for prop-based spacing/layout
 - **@nulogy/tokens** — design tokens (colors, spacing, typography, radii, shadows)
 - **@nulogy/icons** — Material Icons wrapper
