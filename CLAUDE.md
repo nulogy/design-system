@@ -55,7 +55,7 @@ pnpm fix
 All components must be wrapped in `NDSProvider`, which composes:
 - `ThemeProvider` (styled-components) with the NDS theme from `@nulogy/tokens`
 - `I18nextProvider` for localization
-- `ComponentVariantContextProvider` — `"desktop" | "tablet" | "phone"` responsive variant
+- `ComponentVariantContextProvider` — `"desktop" | "touch"` component variant
 - `FeatureFlagsContextProvider` — experimental feature opt-in
 - `GlobalStylesComposer` — global typography and font defaults
 
