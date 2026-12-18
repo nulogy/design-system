@@ -1,0 +1,27 @@
+src/DatePickers/shared/dateInput.spec.ts
+  s_dca61d214491f7::t_3d737539bdf607 10,71-83
+  s_dca61d214491f7::t_9338916a0ac062 84
+src/DatePickers/DatePicker.tsx
+  s_dca61d214491f7::t_3d737539bdf607 16,118-119,166-167
+src/DatePickers/shared/dateInput.ts
+  s_dca61d214491f7::t_3d737539bdf607 1-16,39-50
+  s_dca61d214491f7::t_a75692bbd7fb80 51-52
+src/DateRange/DateRange.story.tsx
+  s_dca61d214491f7::t_c75c881530bd89 166-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5b946d930f95731b34a3ae5de72699da35499801",
+  "prompts": {},
+  "sessions": {
+    "s_dca61d214491f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68147c35-a098-46cd-91ef-0bfdad61b883",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
