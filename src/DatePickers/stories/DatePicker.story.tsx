@@ -344,6 +344,33 @@ export const TouchVariant = {
   },
 };
 
+const FormIntegrationExample = () => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <form aria-label="Delivery form">
+      <DatePicker name="deliveryDate" required inputProps={{ labelText: "Delivery Date", ref: inputRef }} />
+      <Button type="button" onClick={() => inputRef.current?.focus()}>
+        Focus via inputProps ref
+      </Button>
+    </form>
+  );
+};
+
+// `name`, `required` and a ref passed through `inputProps` all reach the native input.
+export const FormIntegration = {
+  render: () => <FormIntegrationExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByLabelText("select a date");
+    await expect(input).toBeRequired();
+    await expect(input).toHaveAttribute("name", "deliveryDate");
+    await expect(canvas.getByRole("form", { name: "Delivery form" })).not.toBeValid();
+    await userEvent.click(canvas.getByRole("button", { name: "Focus via inputProps ref" }));
+    await expect(input).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+  },
+};
+
 const UsingRefExample = () => {
   const ref = useRef<DatePickerHandle>(null);
 
