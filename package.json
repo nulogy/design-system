@@ -76,10 +76,10 @@
     "@semantic-release/github": "^13.0.0",
     "@semantic-release/npm": "^14.0.0",
     "@semantic-release/release-notes-generator": "^15.0.1",
-    "@storybook/addon-a11y": "^10.6.2",
-    "@storybook/addon-docs": "^10.6.2",
-    "@storybook/addon-vitest": "^10.6.2",
-    "@storybook/react-vite": "^10.6.2",
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/addon-vitest": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
     "@testing-library/react": "^16.0.0",
     "@types/deep-equal": "^1.0.4",
     "@types/node": "^25.5.0",
@@ -100,7 +100,7 @@
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.13.2",
     "semantic-release": "^26.0.2",
-    "storybook": "^10.6.2",
+    "storybook": "^11.0.5",
     "styled-components": "^6.3.11",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
@@ -134,5 +134,5 @@
     "styled-system": "^5.1.4",
     "stylis": "^4.0.0"
   },
-  "packageManager": "pnpm@12.28.0+sha512.1dbe73bc3b975a92803cb58b5e65e761ac22e60990e6bc5b5d89b73df616eec74aaee5f83290ddd628fec2988fe869fbfb88117f68a2c86c5d125bdab7321369"
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }
