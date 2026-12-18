@@ -1,0 +1,32 @@
+scripts/verify-build.js
+  s_fe0826b92506a8::t_dd01248192b157 59-76
+  s_c41693cc69aade::t_25779cf958cfd1 6
+scripts/stubs/date-fns-tz.cjs
+  s_fe0826b92506a8::t_f1ac69e6f0352b 1-3
+vite.config.ts
+  s_fe0826b92506a8::t_07743b66bb9ce5 3,31-38,44-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5453e0a1c7c8d1dc5dda52da3508f4f0450c4ebe",
+  "prompts": {},
+  "sessions": {
+    "s_c41693cc69aade": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "679adb8b-debd-4862-80a4-83f0ab7a1b0a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    },
+    "s_fe0826b92506a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0b9ed7e-16ea-4a0e-bdf0-a6b45813dbb9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
