@@ -3,7 +3,7 @@
  * Verifies that the build output contains all expected files
  */
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -56,6 +56,24 @@ for (const mapFile of sourceMaps) {
   }
 }
 
+// ESM consumers (browsers, Vitest) have no `require`, so the ESM build must never call it at
+// runtime, nor import a Vite placeholder that throws on load for a missing optional peer.
+const esmDir = join(distDir, "esm");
+const esmFiles = readdirSync(esmDir, { recursive: true }).filter((file) => file.endsWith(".js"));
+
+for (const file of esmFiles) {
+  if (file.includes("_rolldown/runtime.js")) continue;
+
+  if (file.includes("__vite-optional-peer-dep")) {
+    console.error(`✗ dist/esm/${file} - throws on import; stub the optional peer instead`);
+    hasErrors = true;
+  } else if (/\b__require\(/.test(readFileSync(join(esmDir, file), "utf-8"))) {
+    console.error(`✗ dist/esm/${file} - calls require() at runtime; externalize it via esmExternalRequirePlugin`);
+    hasErrors = true;
+  }
+}
+
+console.log(`✓ dist/esm/ makes no runtime require() calls (${esmFiles.length} files checked)`);
 console.log("");
 
 if (hasErrors) {
