@@ -1,5 +1,17 @@
 # Migration Guide
 
+## Migrating from v20 to v21:
+
+### React 18 or later is required
+
+`@nulogy/components` now depends on react-i18next 18, which dropped support for React 16 and 17. The `react` and `react-dom` peer ranges are now `>=18.0.0 <20.0.0`.
+
+Before upgrading `@nulogy/components`, upgrade both `react` and `react-dom` to version 18 or later (and `@types/react` / `@types/react-dom` to match, if you use TypeScript). See the [React 18 upgrade guide](https://react.dev/blog/2022/03/08/react-18-upgrade-guide).
+
+### Unknown locales now fall back to English
+
+NDS strings for a `locale` passed to `NDSProvider` that NDS does not ship translations for now render in English (`en_US`). Previously the raw translation keys were rendered (e.g. `close menu` instead of `Close menu`).
+
 ## Migrating from v18 to v19:
 
 ### `BrandedNavBar` has been removed
