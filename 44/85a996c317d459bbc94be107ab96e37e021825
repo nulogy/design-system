@@ -1,0 +1,70 @@
+src/DatePickers/shared/components/DatePickerPopover.tsx
+  s_dca61d214491f7::t_f759a839ac2670 1-5,7-98
+  s_dca61d214491f7::t_27581d31c93aed 6
+src/DatePickers/shared/styles.ts
+  s_dca61d214491f7::t_2eeb6d1ea58738 5
+src/DatePickers/shared/dateInput.ts
+  s_dca61d214491f7::t_da7560986aa24e 1-82
+src/DateRange/DateRangeStyles.ts
+  s_dca61d214491f7::t_91c62b21cfaf6b 35-39,41-55,60-67
+src/DateRange/DateRange.tsx
+  s_dca61d214491f7::t_cfec431ff40b23 4,110-111,137,141
+src/DatePickers/shared/components/DatePickerHeader.tsx
+  s_dca61d214491f7::t_56220b56d678ca 16-17,27,40,57
+src/DatePickers/shared/dateInput.spec.ts
+  s_dca61d214491f7::t_936e24ddfe3a2e 1-69
+src/DatePickers/index.ts
+  s_dca61d214491f7::t_cfec431ff40b23 3
+src/DatePickers/shared/components/Calendar.tsx
+  s_dca61d214491f7::t_fa6ce8a1820252 2-17,20-37,40-85,108-130,134-206
+  s_dca61d214491f7::t_aae11becf95b07 131-133
+  s_dca61d214491f7::t_56220b56d678ca 1,18-19,38-39,86-88,106-107
+  s_dca61d214491f7::t_27581d31c93aed 89-105
+src/DateRange/DateRange.story.tsx
+  s_dca61d214491f7::t_293661dee8991a 40-42,150,159
+src/DatePickers/DatePicker.tsx
+  s_dca61d214491f7::t_27581d31c93aed 98-101,171
+  s_dca61d214491f7::t_dd2e2936820930 1-16,21-64,69,72-84,86,89-93,95,102-115,117-126,129-146,152-170,172-174,176-198,205-221
+  s_dca61d214491f7::t_e30285424837b2 65-66,147-151,199-204
+src/DateTimePicker/DateTimePicker.utils.ts
+  s_dca61d214491f7::t_27581d31c93aed 14-15
+src/DatePickers/stories/DatePicker.story.tsx
+  s_dca61d214491f7::t_1b9f7cce15249b 4,6,21-24,46,48,51-54,75,79-80,101,311
+  s_dca61d214491f7::t_140f9e3e91ce2d 97-98,261-262
+  s_dca61d214491f7::t_519b0baf162e51 191-207,232-260,263-306,308,348
+  s_dca61d214491f7::t_1584c79592adea 307,310,317,325-328,332-347
+  s_dca61d214491f7::t_a6f0dc444ce3b1 309
+src/DatePickers/shared/types.ts
+  s_dca61d214491f7::t_d170e33752bc96 6-12,19,31-37
+  s_dca61d214491f7::t_73e235a20198cd 26
+  s_dca61d214491f7::t_5462efb6076db9 38
+src/index.ts
+  s_dca61d214491f7::t_cfec431ff40b23 25
+src/DateTimePicker/DateTimePicker.story.tsx
+  s_dca61d214491f7::t_293661dee8991a 12-14,16-18
+package.json
+  s_dca61d214491f7::t_06170d5c2b0ee3 128
+src/DateTimePicker/DateTimePicker.utils.spec.ts
+  s_dca61d214491f7::t_27581d31c93aed 44
+src/Modal/Modal.story.tsx
+  s_dca61d214491f7::t_469c9d1920f1af 3
+  s_dca61d214491f7::t_293661dee8991a 259,263
+pnpm-lock.yaml
+  s_dca61d214491f7::t_67a39eaa33d34d 247-249,682-684,3707-3716,4868-4869,7636-7643
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4485a996c317d459bbc94be107ab96e37e021825",
+  "prompts": {},
+  "sessions": {
+    "s_dca61d214491f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68147c35-a098-46cd-91ef-0bfdad61b883",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
