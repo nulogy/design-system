@@ -1,0 +1,16 @@
+package.json
+  h_e15d085370a827 125,130
+pnpm-lock.yaml
+  h_e15d085370a827 239-240,254-255,2911-2912,2935-2936,3728-3730,3732-3735,3737,6957,6983,7656,7658-7659,7662
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "40ec50d96148868c1562ba54d8f0b5115d85daae",
+  "prompts": {},
+  "humans": {
+    "h_e15d085370a827": {
+      "author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
