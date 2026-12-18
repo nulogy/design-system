@@ -140,6 +140,10 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
           event.preventDefault();
           setOpen(!isOpen);
           break;
+        case "Escape":
+          // While open, the popover's dismiss handles Escape (closing reverts the text).
+          if (!isOpen) revertInput();
+          break;
       }
     };
 
@@ -158,13 +162,24 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
     };
 
     const handleDaySelect = (date: Date) => {
+      // Set the text explicitly: re-picking the selected day leaves its timestamp unchanged,
+      // so the formatting effect would not replace any half-typed text.
+      setInputValue(formatDateInput(date, dateFormat, dateFnsLocale));
       changeDate(date);
       setIsOpen(false);
     };
 
-    const { placeholder, ...inputFieldProps } = {
+    const {
+      placeholder,
+      onChange: inputOnChange,
+      onKeyDown: inputOnKeyDown,
+      onClick: inputOnClick,
+      onFocus: inputOnFocus,
+      onBlur: inputOnBlur,
+      ...inputFieldProps
+    } = {
       ...InputFieldDefaultProps,
-      inputWidth: "184px",
+      inputWidth: componentVariant === "touch" ? "280px" : "184px",
       error: !!(errorMessage || errorList),
       ...inputProps,
     };
@@ -186,11 +201,27 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
           ref={setInputRef}
           value={inputValue}
           placeholder={resolvedPlaceholder}
-          onChange={handleInputChange}
-          onKeyDown={handleKeyDown}
-          onClick={() => !isOpen && setOpen(true)}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
+          // Handlers passed through `inputProps` run after the picker's own.
+          onChange={(event) => {
+            handleInputChange(event);
+            inputOnChange?.(event);
+          }}
+          onKeyDown={(event) => {
+            handleKeyDown(event);
+            inputOnKeyDown?.(event);
+          }}
+          onClick={(event) => {
+            if (!isOpen) setOpen(true);
+            inputOnClick?.(event);
+          }}
+          onFocus={(event) => {
+            handleFocus(event);
+            inputOnFocus?.(event);
+          }}
+          onBlur={(event) => {
+            handleBlur(event);
+            inputOnBlur?.(event);
+          }}
           aria-haspopup="dialog"
           aria-expanded={isOpen}
         />
