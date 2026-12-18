@@ -37,21 +37,9 @@ export const DefaultStartAndEndDate = {
     });
     await step("shows an error when start date is set after end date", async () => {
       await userEvent.click(canvas.getByLabelText("Select a start date"));
-      // Both pickers portal into the same node and the end-date calendar from the
-      // previous step can stay open (in Chromatic's animated capture, click-outside
-      // and Escape don't reliably close it — local runs disable animations and mask
-      // this). Identify the start-date calendar by its selected day (Jan 1) rather
-      // than DOM position, then click day 8 within it — clicking the first match
-      // would otherwise land in the lingering end-date calendar.
-      const day8 = await waitFor(() => {
-        const startCalendar = [...document.querySelectorAll(".react-datepicker")].find((calendar) =>
-          calendar.querySelector(".react-datepicker__day--001.react-datepicker__day--selected"),
-        );
-        const el = startCalendar?.querySelector(".react-datepicker__day--008");
-        expect(el).toBeInTheDocument();
-        return el as HTMLElement;
-      });
-      await userEvent.click(day8);
+      // Focusing the start date closes the end-date calendar, so only one calendar is open.
+      await waitFor(() => expect(within(document.body).getAllByTestId("date-picker-calendar")).toHaveLength(1));
+      await userEvent.click(within(document.body).getByRole("button", { name: /January 8th, 2019/ }));
       await waitFor(() => expect(canvas.getByText("End date is before start date")).toBeVisible());
     });
   },
@@ -159,11 +147,7 @@ export const WithTimes = {
     const canvas = within(canvasElement);
     await step("shows an error when start time is after end time on the same day", async () => {
       await userEvent.click(canvas.getByLabelText("Select a start date"));
-      const day8Start = await waitFor(() => {
-        const el = document.querySelector(".react-datepicker__day--008");
-        expect(el).toBeInTheDocument();
-        return el as HTMLElement;
-      });
+      const day8Start = await within(document.body).findByRole("button", { name: /January 8th, 2019/ });
       await userEvent.click(day8Start);
       await userEvent.click(canvas.getByLabelText("Select a start time"));
       const startOptions = within(canvas.getByTestId("daterange-start-time")).getAllByTestId(/select-option/);
@@ -172,14 +156,31 @@ export const WithTimes = {
       const endOptions = within(canvas.getByTestId("daterange-end-time")).getAllByTestId(/select-option/);
       await userEvent.click(endOptions[3]);
       await userEvent.click(canvas.getByLabelText("Select an end date"));
-      const day8End = await waitFor(() => {
-        const el = document.querySelector(".react-datepicker__day--008");
-        expect(el).toBeInTheDocument();
-        return el as HTMLElement;
-      });
+      const day8End = await within(document.body).findByRole("button", { name: /January 8th, 2019/ });
       await userEvent.click(day8End);
       await waitFor(() => expect(canvas.getByText("End time is before start time")).toBeVisible());
     });
+  },
+};
+
+// Picking a day keeps the time of day of the current selection (as react-datepicker did), so
+// choosing the start's day as the end date is a valid same-day range rather than "before" it.
+export const SameDayRangeWithTimes = {
+  render: () => (
+    <DateRange
+      defaultStartDate={new Date(2019, 0, 1, 15, 0)}
+      defaultEndDate={new Date(2019, 0, 5, 15, 0)}
+      onRangeChange={action("range changed")}
+      showTimes
+    />
+  ),
+  name: "same-day range with times",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByLabelText("Select an end date"));
+    await userEvent.click(await within(document.body).findByRole("button", { name: /January 1st, 2019/ }));
+    await expect(canvas.getByLabelText("Select an end date")).toHaveValue("2019-Jan-01");
+    await expect(canvas.queryByText("End date is before start date")).not.toBeInTheDocument();
   },
 };
 

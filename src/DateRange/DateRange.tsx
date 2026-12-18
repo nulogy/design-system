@@ -1,8 +1,7 @@
 import { isBefore, isSameDay } from "date-fns";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import type ReactDatePicker from "react-datepicker";
 import { useTranslation } from "react-i18next";
-import { DatePicker } from "../DatePickers";
+import { DatePicker, type DatePickerHandle } from "../DatePickers";
 import { FieldLabelDefaultProps } from "../FieldLabel/FieldLabel.type";
 import type { FieldProps } from "../Form/Field";
 import { type ComponentVariant, useComponentVariant } from "../NDSProvider/ComponentVariantContext";
@@ -108,8 +107,8 @@ const DateRange = forwardRef<unknown, DateRangeProps>(
     },
     ref,
   ) => {
-    const dateRef1 = useRef<ReactDatePicker>(null);
-    const dateRef2 = useRef<ReactDatePicker>(null);
+    const dateRef1 = useRef<DatePickerHandle>(null);
+    const dateRef2 = useRef<DatePickerHandle>(null);
     const timeRef1 = useRef<HTMLInputElement>(null);
     const timeRef2 = useRef<HTMLInputElement>(null);
     const [startDate, setStartDate] = useState(defaultStartDate);
@@ -135,11 +134,11 @@ const DateRange = forwardRef<unknown, DateRangeProps>(
     useImperativeHandle(ref, () => ({
       dateRef1: {
         ...dateRef1,
-        focus: () => dateRef1.current?.setFocus(),
+        focus: () => dateRef1.current?.focus(),
       },
       dateRef2: {
         ...dateRef2,
-        focus: () => dateRef2.current?.setFocus(),
+        focus: () => dateRef2.current?.focus(),
       },
       timeRef1: {
         ...timeRef1,

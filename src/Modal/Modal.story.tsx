@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 import {
   Button,
   ButtonGroup,
@@ -256,12 +256,11 @@ export const WithDatePicker: Story = {
   play: async () => {
     const body = within(document.body);
     await userEvent.click(body.getByLabelText("select a date"));
-    await waitFor(() => expect(document.querySelector(".react-datepicker-popper")).toBeInTheDocument());
+    const calendar = await body.findByTestId("date-picker-calendar");
 
     // Selecting a day must not close the modal: the calendar renders in a portal
     // outside the modal's DOM, so the dismissable layer must ignore it.
-    const day = document.querySelector(".react-datepicker__day--015:not(.react-datepicker__day--outside-month)");
-    await userEvent.click(day as Element);
+    await userEvent.click(within(calendar).getByRole("button", { name: /January 15th, 2019/ }));
     expect(body.getByRole("dialog")).toBeInTheDocument();
   },
 };

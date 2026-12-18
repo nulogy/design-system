@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef } from "react";
 import { action } from "storybook/actions";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { Button } from "../..";
-import { DatePicker } from "../index";
+import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
+import { Button, NDSProvider } from "../..";
+import { DatePicker, type DatePickerHandle } from "../index";
 
 const selectedDateExamples = [
   new Date("2019-01-01T05:00:00.000Z"),
@@ -17,6 +17,10 @@ export default {
 } satisfies Meta<typeof DatePicker>;
 
 type Story = StoryObj<typeof DatePicker>;
+
+// The calendar renders in a portal on document.body, so it is queried via `screen`.
+const calendar = () => screen.queryByTestId("date-picker-calendar");
+const findCalendar = () => screen.findByTestId("date-picker-calendar");
 
 export const Default: Story = {
   args: {
@@ -39,14 +43,24 @@ export const Default: Story = {
       await expect(canvas.getByLabelText("select a date")).toHaveValue("2019-Jan-01");
     });
     await step("can open a calendar on click", async () => {
-      expect(document.querySelector(".react-datepicker-popper")).toBeNull();
+      expect(calendar()).toBeNull();
       await userEvent.click(canvas.getByLabelText("select a date"));
-      await waitFor(() => expect(document.querySelector(".react-datepicker-popper")).toBeInTheDocument());
+      await findCalendar();
     });
     await step("closes the calendar after selecting a date", async () => {
-      const day2 = document.querySelector(".react-datepicker__day--002") as HTMLElement;
-      await userEvent.click(day2);
-      await waitFor(() => expect(document.querySelector(".react-datepicker-popper")).not.toBeInTheDocument());
+      await userEvent.click(screen.getByRole("button", { name: /January 2nd, 2019/ }));
+      await waitFor(() => expect(calendar()).not.toBeInTheDocument());
+      await expect(canvas.getByLabelText("select a date")).toHaveValue("2019-Jan-02");
+      await expect(canvas.getByLabelText("select a date")).toHaveFocus();
+    });
+    await step("re-picking the selected day restores half-typed text", async () => {
+      const input = canvas.getByLabelText("select a date");
+      await userEvent.click(input);
+      await findCalendar();
+      await userEvent.type(input, "x");
+      await userEvent.click(screen.getByRole("button", { name: /January 2nd, 2019/ }));
+      await waitFor(() => expect(calendar()).not.toBeInTheDocument());
+      await expect(input).toHaveValue("2019-Jan-02");
     });
   },
 };
@@ -67,15 +81,12 @@ export const OpenCalendar: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByLabelText("select a date"));
-    const calendar = await waitFor(() => {
-      const el = document.querySelector(".react-datepicker");
-      expect(el).toBeInTheDocument();
-      return el as HTMLElement;
-    });
+    const popover = await findCalendar();
     // Regression guard: the calendar renders in a portal on document.body, outside
     // NDSProvider's font wrapper, so it must declare the NDS font itself. Without it
     // the calendar falls back to the browser default (serif).
-    await expect(getComputedStyle(calendar).fontFamily).toContain("IBM Plex Sans");
+    await expect(getComputedStyle(popover).fontFamily).toContain("IBM Plex Sans");
+    await expect(getComputedStyle(within(popover).getAllByRole("button")[0]).fontFamily).toContain("IBM Plex Sans");
   },
 };
 
@@ -92,10 +103,11 @@ export const FixedHeightCalendar: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    const weekCount = () => document.querySelectorAll(".react-datepicker__week").length;
+    // The weekday header row is aria-hidden, so every accessible row is a week.
+    const weekCount = () => within(calendar()).getAllByRole("row").length;
 
     await userEvent.click(canvas.getByLabelText("select a date"));
-    await waitFor(() => expect(document.querySelector(".react-datepicker")).toBeInTheDocument());
+    await findCalendar();
 
     await step("renders six rows for a four-row month", async () => {
       await expect(weekCount()).toBe(6);
@@ -185,6 +197,23 @@ export const WithMinAndMaxDate = {
       }
       await expect(input).toHaveValue("2019-Jan-03");
     });
+    await step("disables days outside min and max in the calendar", async () => {
+      const popover = within(await findCalendar());
+      await expect(popover.getByRole("button", { name: /January 2nd, 2019/ })).toBeDisabled();
+      await expect(popover.getByRole("button", { name: /January 11th, 2019/ })).toBeDisabled();
+      await expect(popover.getByRole("button", { name: /January 3rd, 2019/ })).toBeEnabled();
+      await expect(popover.getByRole("button", { name: /January 10th, 2019/ })).toBeEnabled();
+      await expect(popover.getByLabelText("Go to previous month")).toBeDisabled();
+      await expect(popover.getByLabelText("Go to next month")).toBeDisabled();
+    });
+    await step("ignores typed dates outside min and max", async () => {
+      const input = canvas.getByLabelText("select a date");
+      await userEvent.clear(input);
+      await userEvent.type(input, "2019-Jan-20");
+      await expect(input).toHaveValue("2019-Jan-20");
+      await userEvent.tab();
+      await expect(input).toHaveValue("");
+    });
   },
 };
 
@@ -209,16 +238,147 @@ export const DisableFlipping: Story = {
   },
 };
 
-export const UsingRefToControlFocus = () => {
-  const ref = useRef(null);
-  const handleClick = () => {
-    ref.current.setFocus();
-  };
+export const TypingADate: Story = {
+  args: {
+    selected: selectedDateExamples[0],
+    onChange: fn(),
+    onInputChange: fn(),
+    onBlur: fn(),
+    inputProps: { labelText: "Expiry Date", onChange: fn(), onBlur: fn() },
+  },
+  play: async ({ args, canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByLabelText("select a date");
+    await step("partial text does not change the date", async () => {
+      await userEvent.clear(input);
+      await userEvent.type(input, "2019-Mar-1");
+      await expect(args.onInputChange).toHaveBeenLastCalledWith("2019-Mar-1");
+      await expect(args.onChange).toHaveBeenLastCalledWith(null);
+    });
+    await step("a complete date selects it and moves the calendar", async () => {
+      await userEvent.type(input, "5");
+      await expect(args.onChange).toHaveBeenLastCalledWith(new Date(2019, 2, 15));
+      await expect(screen.getByText("March 2019")).toBeInTheDocument();
+      await expect(screen.getByRole("button", { name: /March 15th, 2019, selected/ })).toBeInTheDocument();
+    });
+    await step("clearing the input calls onChange with null", async () => {
+      await userEvent.clear(input);
+      await expect(args.onChange).toHaveBeenLastCalledWith(null);
+      await expect(input).toHaveValue("");
+    });
+    await step("invalid text reverts when the input loses focus", async () => {
+      await userEvent.type(input, "2019-Apr-30");
+      await userEvent.type(input, "{Backspace}");
+      await expect(input).toHaveValue("2019-Apr-3");
+      await userEvent.tab();
+      await expect(input).toHaveValue("2019-Apr-30");
+      await expect(calendar()).not.toBeInTheDocument();
+    });
+    await step("inputProps handlers run alongside the picker's own", async () => {
+      await expect(args.inputProps?.onChange).toHaveBeenCalled();
+      await expect(args.inputProps?.onBlur).toHaveBeenCalledTimes(1);
+      await expect(args.onBlur).toHaveBeenCalledTimes(1);
+    });
+  },
+};
+
+export const KeyboardToggleAndDismiss: Story = {
+  args: {
+    selected: selectedDateExamples[0],
+    inputProps: { labelText: "Expiry Date" },
+  },
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByLabelText("select a date");
+    await step("focusing the input opens the calendar", async () => {
+      await userEvent.tab();
+      await expect(input).toHaveFocus();
+      await findCalendar();
+    });
+    await step("Enter toggles the calendar", async () => {
+      await userEvent.keyboard("{Enter}");
+      await waitFor(() => expect(calendar()).not.toBeInTheDocument());
+      await userEvent.keyboard("{Enter}");
+      await findCalendar();
+    });
+    await step("Escape dismisses the calendar, keeps focus and reverts invalid text", async () => {
+      await userEvent.type(input, "xyz");
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(calendar()).not.toBeInTheDocument());
+      await expect(input).toHaveFocus();
+      await expect(input).toHaveValue("2019-Jan-01");
+    });
+    await step("the calendar is not in the tab order", async () => {
+      await userEvent.keyboard("{Enter}");
+      await findCalendar();
+      for (const button of within(calendar()).getAllByRole("button")) {
+        await expect(button).toHaveAttribute("tabindex", "-1");
+      }
+    });
+    await step("Escape reverts invalid text while the calendar is closed", async () => {
+      await userEvent.keyboard("{Enter}");
+      await waitFor(() => expect(calendar()).not.toBeInTheDocument());
+      await userEvent.type(input, "xyz");
+      await userEvent.keyboard("{Escape}");
+      await expect(input).toHaveValue("2019-Jan-01");
+      await expect(calendar()).not.toBeInTheDocument();
+    });
+    await step("clicking outside dismisses the calendar", async () => {
+      await userEvent.keyboard("{Enter}");
+      await findCalendar();
+      await userEvent.click(document.body);
+      await waitFor(() => expect(calendar()).not.toBeInTheDocument());
+    });
+  },
+};
+
+export const TouchVariant = {
+  render: () => (
+    <NDSProvider variant="touch">
+      <DatePicker selected={new Date(2019, 0, 1)} inputProps={{ labelText: "Expiry Date" }} />
+    </NDSProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByLabelText("select a date");
+    await expect(input.getBoundingClientRect().width).toBe(280);
+  },
+};
+
+const FormIntegrationExample = () => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <form aria-label="Delivery form">
+      <DatePicker name="deliveryDate" required inputProps={{ labelText: "Delivery Date", ref: inputRef }} />
+      <Button type="button" onClick={() => inputRef.current?.focus()}>
+        Focus via inputProps ref
+      </Button>
+    </form>
+  );
+};
+
+// `name`, `required` and a ref passed through `inputProps` all reach the native input.
+export const FormIntegration = {
+  render: () => <FormIntegrationExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByLabelText("select a date");
+    await expect(input).toBeRequired();
+    await expect(input).toHaveAttribute("name", "deliveryDate");
+    await expect(canvas.getByRole("form", { name: "Delivery form" })).not.toBeValid();
+    await userEvent.click(canvas.getByRole("button", { name: "Focus via inputProps ref" }));
+    await expect(input).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+  },
+};
+
+const UsingRefExample = () => {
+  const ref = useRef<DatePickerHandle>(null);
 
   return (
     <>
       <DatePicker
         dateFormat="MMMM d, yyyy"
+        selected={new Date(2019, 0, 1)}
         onChange={action("date changed")}
         onFocus={action("date selector focused")}
         onBlur={action("date selector blurred")}
@@ -226,7 +386,27 @@ export const UsingRefToControlFocus = () => {
         inputProps={{ labelText: "Expiry Date" }}
         ref={ref}
       />
-      <Button onClick={handleClick}>Focus the Toggle</Button>
+      <Button onClick={() => ref.current?.focus()}>Focus the Toggle</Button>
+      <Button ml="x1" onClick={() => ref.current?.setOpen(true)}>
+        Open the calendar
+      </Button>
     </>
   );
+};
+
+export const UsingRefToControlFocus = {
+  render: () => <UsingRefExample />,
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    await step("setOpen(true) opens the calendar", async () => {
+      await userEvent.click(canvas.getByRole("button", { name: "Open the calendar" }));
+      await findCalendar();
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(calendar()).not.toBeInTheDocument());
+    });
+    await step("focus() focuses the input", async () => {
+      await userEvent.click(canvas.getByRole("button", { name: "Focus the Toggle" }));
+      await expect(canvas.getByLabelText("select a date")).toHaveFocus();
+    });
+  },
 };
