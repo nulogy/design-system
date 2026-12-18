@@ -28,14 +28,7 @@ const GLOBALS = {
 const externals = Object.keys(GLOBALS);
 
 export default defineConfig({
-  plugins: [
-    react(),
-    // Externalizes peer dependencies (and react/jsx-runtime, so any dependency using automatic
-    // JSX gets the consumer's React). Unlike `rolldownOptions.external`, this also rewrites a
-    // bundled CommonJS dependency's require() of an external into an import; otherwise Rolldown
-    // emits a runtime `__require` that throws in ESM consumers (browsers, Vitest).
-    esmExternalRequirePlugin({ external: externals }),
-  ],
+  plugins: [react()],
   define: {
     ENV: JSON.stringify(process.env.NODE_ENV || "development"),
   },
@@ -51,6 +44,14 @@ export default defineConfig({
     emptyOutDir: false,
     rolldownOptions: {
       input: resolve(import.meta.dirname, "src/index.ts"),
+      plugins: [
+        // Externalizes peer dependencies (and react/jsx-runtime, so any dependency using automatic
+        // JSX gets the consumer's React). Unlike `external`, this also rewrites a bundled CommonJS
+        // dependency's require() of an external into an import; otherwise Rolldown emits a runtime
+        // `__require` that throws in ESM consumers (browsers, Vitest). Library build only: as a
+        // top-level Vite plugin it would also externalize React from Storybook's bundle.
+        esmExternalRequirePlugin({ external: externals }),
+      ],
       preserveEntrySignatures: "strict",
       output: [
         // ESM with preserved modules — enables tree-shaking in consumers
