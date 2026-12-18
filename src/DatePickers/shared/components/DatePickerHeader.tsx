@@ -13,6 +13,8 @@ type Props = {
   prevMonthButtonDisabled: boolean;
   nextMonthButtonDisabled: boolean;
   locale?: string;
+  /** Pass -1 to keep the month buttons out of the tab order. */
+  buttonTabIndex?: number;
 };
 
 export function DatePickerHeader({
@@ -22,6 +24,7 @@ export function DatePickerHeader({
   prevMonthButtonDisabled,
   nextMonthButtonDisabled,
   locale,
+  buttonTabIndex,
 }: Props) {
   const { t } = useTranslation();
   const { locale: contextLocale } = useLocale();
@@ -34,6 +37,7 @@ export function DatePickerHeader({
         label={t("go to previous month")}
         onClick={decreaseMonth}
         disabled={prevMonthButtonDisabled}
+        tabIndex={buttonTabIndex}
       />
       <Text
         fontWeight="bold"
@@ -50,6 +54,7 @@ export function DatePickerHeader({
         label={t("go to next month")}
         onClick={increaseMonth}
         disabled={nextMonthButtonDisabled}
+        tabIndex={buttonTabIndex}
       />
     </Flex>
   );

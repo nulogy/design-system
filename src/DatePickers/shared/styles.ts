@@ -2,7 +2,7 @@ import { type CSSObject, createGlobalStyle } from "styled-components";
 import type { DefaultNDSThemeType } from "../../theme";
 
 // Mirrors the locale → font resolution in NDSProvider/GlobalStyles.
-const resolveFontFamily = (theme: DefaultNDSThemeType, locale?: string) => {
+export const resolveFontFamily = (theme: DefaultNDSThemeType, locale?: string) => {
   const localeFontMap: Record<string, string> = {
     zh_CN: theme.fonts.sc,
     ja_JP: theme.fonts.jp,
