@@ -13,7 +13,7 @@ import { getSubset } from "../utils/subset";
 import { InlineValidation } from "../Validation";
 import { Calendar } from "./shared/components/Calendar";
 import { DatePickerPopover } from "./shared/components/DatePickerPopover";
-import { formatDateInput, isWithinDateBounds, parseDateInput, stepDate } from "./shared/dateInput";
+import { formatDateInput, isWithinDateBounds, parseDateInput, stepDate, withTimeOf } from "./shared/dateInput";
 import type { DatePickerHandle, DatePickerProps } from "./shared/types";
 
 const DEFAULT_DATE_FORMAT = "yyyy-MMM-dd";
@@ -115,7 +115,8 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
         if (selectedDate) changeDate(null);
         return;
       }
-      const parsed = parseDateInput(text, dateFormat, dateFnsLocale);
+      const typed = parseDateInput(text, dateFormat, dateFnsLocale);
+      const parsed = typed && withTimeOf(typed, selectedDate);
       if (parsed && isWithinDateBounds(parsed, minDate, maxDate)) {
         if (!selectedDate || !isSameDay(parsed, selectedDate)) changeDate(parsed);
         setMonth(parsed);
@@ -162,7 +163,8 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
       onBlur?.(event);
     };
 
-    const handleDaySelect = (date: Date) => {
+    const handleDaySelect = (day: Date) => {
+      const date = withTimeOf(day, selectedDate);
       // Set the text explicitly: re-picking the selected day leaves its timestamp unchanged,
       // so the formatting effect would not replace any half-typed text.
       setInputValue(formatDateInput(date, dateFormat, dateFnsLocale));

@@ -7,6 +7,7 @@ import {
   isWithinDateBounds,
   parseDateInput,
   stepDate,
+  withTimeOf,
 } from "./dateInput";
 
 describe("formatDateInput", () => {
@@ -65,5 +66,19 @@ describe("highlightDatesToModifiers", () => {
   it("drops invalid dates", () => {
     const { modifiers } = highlightDatesToModifiers([{ end: [new Date("nope")] }]);
     expect(Object.values(modifiers)).toEqual([[]]);
+  });
+});
+
+describe("withTimeOf", () => {
+  it("keeps the source's time of day on the new date", () => {
+    expect(withTimeOf(new Date(2019, 0, 5), new Date(2019, 0, 1, 15, 30, 10, 5))).toEqual(
+      new Date(2019, 0, 5, 15, 30, 10, 5),
+    );
+  });
+
+  it("returns the date unchanged without a valid source", () => {
+    const date = new Date(2019, 0, 5);
+    expect(withTimeOf(date, undefined)).toBe(date);
+    expect(withTimeOf(date, new Date("nope"))).toBe(date);
   });
 });
