@@ -1,3 +1,15 @@
+# [21.0.0](https://github.com/nulogy/design-system/compare/v20.1.5...v21.0.0) (2026-12-18)
+
+
+* fix(deps)!: complete react-i18next v18 migration ([1cea944](https://github.com/nulogy/design-system/commit/1cea94407551de6b8682a557f2f8e08d38388ab6))
+
+
+### BREAKING CHANGES
+
+* @nulogy/components now requires React 18 or later. react-i18next 18 dropped support for React 16 and 17.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 ## [20.1.5](https://github.com/nulogy/design-system/compare/v20.1.4...v20.1.5) (2026-12-14)
 
 
