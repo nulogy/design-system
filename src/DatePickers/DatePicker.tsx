@@ -1,3 +1,4 @@
+import { useMergeRefs } from "@floating-ui/react";
 import propTypes from "@styled-system/prop-types";
 import { isSameDay, isValid } from "date-fns";
 import type React from "react";
@@ -176,6 +177,8 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
       onClick: inputOnClick,
       onFocus: inputOnFocus,
       onBlur: inputOnBlur,
+      ref: inputPropsRef,
+      required: _defaultRequired,
       ...inputFieldProps
     } = {
       ...InputFieldDefaultProps,
@@ -184,6 +187,9 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
       ...inputProps,
     };
     const resolvedPlaceholder = placeholder || (dateFormat === DEFAULT_DATE_FORMAT ? DEFAULT_PLACEHOLDER : dateFormat);
+
+    // A ref passed through `inputProps` still receives the input, alongside the picker's own.
+    const mergedInputRef = useMergeRefs([setInputRef, inputPropsRef]);
 
     const spaceProps = getSubset(props, propTypes.space);
 
@@ -196,9 +202,10 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
           iconRightSize="x2"
           variant={componentVariant}
           name={name}
-          required={required}
           {...inputFieldProps}
-          ref={setInputRef}
+          // An explicit `inputProps.required` wins; otherwise the picker's own `required`.
+          required={inputProps?.required ?? required}
+          ref={mergedInputRef}
           value={inputValue}
           placeholder={resolvedPlaceholder}
           // Handlers passed through `inputProps` run after the picker's own.
