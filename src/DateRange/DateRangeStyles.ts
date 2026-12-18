@@ -32,34 +32,37 @@ export const highlightDates = (startDate: Date, endDate: Date) => {
   ];
 };
 
+// The calendar renders in a portal (outside `.nds-date-picker`), so these rules are scoped
+// to the calendar itself. react-day-picker puts modifier classes on the day cell (`td`)
+// and the visual day on its button.
+const day = (...classes: string[]) => `.nds-calendar .rdp-day.${classes.join(".")} .rdp-day_button`;
+
 export const DateRangeStyles = createGlobalStyle(({ theme }) => ({
-  ".nds-date-picker": {
-    [`.react-datepicker__day.${IN_RANGE_CLASS}`]: {
-      backgroundColor: theme.colors.whiteGrey,
-      color: theme.colors.black,
-      borderRadius: 0,
-      marginRight: 0,
-      marginLeft: 0,
-      paddingRight: theme.space.half,
-      paddingLeft: theme.space.half,
-    },
-    [`.react-datepicker__day.${START_DATE_CLASS}.${TWO_DAY_RANGE_CLASS}`]: {
-      borderTopRightRadius: 0,
-      borderBottomRightRadius: 0,
-    },
-    [`.react-datepicker__day.${END_DATE_CLASS}.${TWO_DAY_RANGE_CLASS}`]: {
-      borderTopLeftRadius: 0,
-      borderBottomLeftRadius: 0,
-    },
-    [`.react-datepicker__day.${START_DATE_CLASS},  .react-datepicker__day.${END_DATE_CLASS}`]: {
+  [day(IN_RANGE_CLASS)]: {
+    backgroundColor: theme.colors.whiteGrey,
+    color: theme.colors.black,
+    borderRadius: 0,
+    marginRight: 0,
+    marginLeft: 0,
+    paddingRight: theme.space.half,
+    paddingLeft: theme.space.half,
+  },
+  [`${day(START_DATE_CLASS)}, ${day(END_DATE_CLASS)}`]: {
+    color: theme.colors.white,
+    background: theme.colors.darkBlue,
+    borderRadius: theme.radii.medium,
+    cursor: "initial",
+    "&:hover": {
       color: theme.colors.white,
       background: theme.colors.darkBlue,
-      borderRadius: theme.radii.medium,
-      cursor: "initial",
-      "&:hover": {
-        color: theme.colors.white,
-        background: theme.colors.darkBlue,
-      },
     },
+  },
+  [day(START_DATE_CLASS, TWO_DAY_RANGE_CLASS)]: {
+    borderTopRightRadius: 0,
+    borderBottomRightRadius: 0,
+  },
+  [day(END_DATE_CLASS, TWO_DAY_RANGE_CLASS)]: {
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0,
   },
 }));

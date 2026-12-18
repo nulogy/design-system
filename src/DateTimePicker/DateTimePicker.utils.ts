@@ -11,8 +11,8 @@
 import { dateToTimeParts, formatTime, parseTime, type TimeOptions } from "../ScrollTimePicker/ScrollTimePicker.utils";
 
 export type SplitDateTime = {
-  // The day to feed react-datepicker as `selected`. In UTC mode this is a *proxy* Date whose
-  // LOCAL y/m/d equal the instant's UTC y/m/d, so react-datepicker (which reads local getFullYear/
+  // The day to feed DatePicker as `selected`. In UTC mode this is a *proxy* Date whose
+  // LOCAL y/m/d equal the instant's UTC y/m/d, so the calendar (which reads local getFullYear/
   // getMonth/getDate) renders the UTC calendar day. In local mode it is the instant itself.
   dateForPicker: Date | undefined;
   // The time-of-day as an "HH:mm[:ss]" string for ScrollTimePicker.

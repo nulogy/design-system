@@ -9,12 +9,13 @@ export default {
   title: "Components/DateTimePicker",
 };
 
-// react-datepicker renders its calendar into a body-level portal, so the popper and day cells are
-// reached via document queries (mirrors DatePicker/DateRange stories). Day cells are classed
-// `react-datepicker__day--0DD` (zero-padded day-of-month).
-const popper = () => document.querySelector(".react-datepicker-popper");
+// The calendar renders into a body-level portal, so it and its day buttons are reached via
+// document queries. Day cells carry `data-day="YYYY-MM-DD"`; outside-month days are skipped.
+const popper = () => screen.queryByTestId("date-picker-calendar");
 const dayCell = (day: number) =>
-  document.querySelector(`.react-datepicker__day--0${String(day).padStart(2, "0")}`) as HTMLElement;
+  document.querySelector(
+    `[data-testid="date-picker-calendar"] [data-day$="-${String(day).padStart(2, "0")}"]:not([data-outside]) button`,
+  ) as HTMLElement;
 
 export const Default = {
   render: () => (

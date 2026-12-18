@@ -41,7 +41,7 @@ describe("combineDateAndTime", () => {
   });
 
   it("treats a missing or unparseable time as 00:00", () => {
-    // The day comes from react-datepicker, whose `selected` Date carries the calendar day in its
+    // The day comes from DatePicker, whose `selected` Date carries the calendar day in its
     // LOCAL fields — so construct it locally here, not via Date.UTC.
     const day = new Date(2020, 0, 1);
     expect(combineDateAndTime(day, "", { utc: true }).getTime()).toBe(Date.UTC(2020, 0, 1, 0, 0, 0));

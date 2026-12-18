@@ -22,6 +22,7 @@ export {
 export { ButtonGroup } from "./ButtonGroup";
 export { Card, CardSet } from "./Card";
 export { Checkbox, CheckboxGroup } from "./Checkbox";
+export type { DatePickerHandle, HighlightDates } from "./DatePickers";
 export { DatePicker, MonthPicker, WeekPicker } from "./DatePickers";
 export { DateRange } from "./DateRange";
 export { DateTimePicker, type DateTimePickerProps } from "./DateTimePicker";
