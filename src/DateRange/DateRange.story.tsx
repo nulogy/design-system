@@ -163,6 +163,27 @@ export const WithTimes = {
   },
 };
 
+// Picking a day keeps the time of day of the current selection (as react-datepicker did), so
+// choosing the start's day as the end date is a valid same-day range rather than "before" it.
+export const SameDayRangeWithTimes = {
+  render: () => (
+    <DateRange
+      defaultStartDate={new Date(2019, 0, 1, 15, 0)}
+      defaultEndDate={new Date(2019, 0, 5, 15, 0)}
+      onRangeChange={action("range changed")}
+      showTimes
+    />
+  ),
+  name: "same-day range with times",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByLabelText("Select an end date"));
+    await userEvent.click(await within(document.body).findByRole("button", { name: /January 1st, 2019/ }));
+    await expect(canvas.getByLabelText("Select an end date")).toHaveValue("2019-Jan-01");
+    await expect(canvas.queryByText("End date is before start date")).not.toBeInTheDocument();
+  },
+};
+
 export const CustomizingInputPropsWithTimes = () => (
   <DateRange
     startDateInputProps={{ placeholder: "From", inputWidth: "280px" }}

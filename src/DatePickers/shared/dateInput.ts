@@ -1,4 +1,19 @@
-import { addDays, endOfDay, format, isAfter, isBefore, isValid, type Locale, parse, startOfDay } from "date-fns";
+import {
+  addDays,
+  endOfDay,
+  format,
+  getHours,
+  getMilliseconds,
+  getMinutes,
+  getSeconds,
+  isAfter,
+  isBefore,
+  isValid,
+  type Locale,
+  parse,
+  set,
+  startOfDay,
+} from "date-fns";
 import type { HighlightDates } from "./types";
 
 /** Formats a date for display in the date input, or "" when there is none. */
@@ -19,6 +34,20 @@ export function parseDateInput(text: string, dateFormat: string, locale?: Locale
   if (!isValid(parsed)) return null;
   if (format(parsed, dateFormat, { locale }) !== trimmed) return null;
   return parsed;
+}
+
+/**
+ * Returns `date` with the time of day taken from `source`, when `source` is a valid date.
+ * Picking or typing a day keeps the current selection's time, as react-datepicker did.
+ */
+export function withTimeOf(date: Date, source: Date | null | undefined): Date {
+  if (!source || !isValid(source)) return date;
+  return set(date, {
+    hours: getHours(source),
+    minutes: getMinutes(source),
+    seconds: getSeconds(source),
+    milliseconds: getMilliseconds(source),
+  });
 }
 
 /** Whether `date` falls on or between the min and max days (inclusive, day precision). */
