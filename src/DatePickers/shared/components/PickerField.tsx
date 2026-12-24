@@ -49,6 +49,11 @@ export interface PickerFieldProps extends Omit<FieldProps, OmittedFieldProps> {
   stepValue?: (current: Date | null, key: "ArrowUp" | "ArrowDown") => Date | null;
   /** When false, emptying the input doesn't clear the value: the text reverts on blur/Escape. Default true. */
   clearable?: boolean;
+  /**
+   * Default input width (`inputProps.inputWidth` wins). Omit for the date-picker default
+   * (280px touch / 184px desktop); `null` lets the input size to its content.
+   */
+  defaultInputWidth?: string | null;
   /** Default placeholder; `inputProps.placeholder` wins. */
   placeholder: string;
   /** Default accessible name of the input; `inputProps["aria-label"]` wins. Default `t("select a date")`. */
@@ -88,6 +93,7 @@ export const PickerField = forwardRef<DatePickerHandle, PickerFieldProps>(
       isSelectable,
       stepValue,
       clearable = true,
+      defaultInputWidth,
       placeholder: defaultPlaceholder,
       inputLabel,
       popupLabel,
@@ -241,10 +247,16 @@ export const PickerField = forwardRef<DatePickerHandle, PickerFieldProps>(
       onBlur: inputOnBlur,
       ref: inputPropsRef,
       required: _defaultRequired,
+      value: controlledValue,
       ...inputFieldProps
     } = {
       ...InputFieldDefaultProps,
-      inputWidth: componentVariant === "touch" ? "280px" : "184px",
+      inputWidth:
+        defaultInputWidth === undefined
+          ? componentVariant === "touch"
+            ? "280px"
+            : "184px"
+          : (defaultInputWidth ?? undefined),
       error: !!(errorMessage || errorList),
       ...inputProps,
     };
@@ -267,7 +279,8 @@ export const PickerField = forwardRef<DatePickerHandle, PickerFieldProps>(
           // An explicit `inputProps.required` wins; otherwise the picker's own `required`.
           required={inputProps?.required ?? required}
           ref={mergedInputRef}
-          value={inputValue}
+          // `inputProps.value` lets a consumer control the displayed text (as before).
+          value={controlledValue ?? inputValue}
           placeholder={placeholder || defaultPlaceholder}
           // Handlers passed through `inputProps` run after the picker's own.
           onChange={(event) => {
