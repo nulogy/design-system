@@ -295,6 +295,12 @@ export const KeyboardToggleAndDismiss: Story = {
       await expect(input).toHaveFocus();
       await findCalendar();
     });
+    await step("the input announces and controls the calendar popup", async () => {
+      const popup = screen.getByRole("dialog", { name: "calendar" });
+      await expect(input).toHaveAttribute("aria-haspopup", "dialog");
+      await expect(input).toHaveAttribute("aria-expanded", "true");
+      await expect(input).toHaveAttribute("aria-controls", popup.id);
+    });
     await step("Enter toggles the calendar", async () => {
       await userEvent.keyboard("{Enter}");
       await waitFor(() => expect(calendar()).not.toBeInTheDocument());
