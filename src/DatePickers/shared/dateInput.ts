@@ -1,6 +1,7 @@
 import {
   addDays,
   endOfDay,
+  endOfWeek,
   format,
   getHours,
   getMilliseconds,
@@ -13,6 +14,7 @@ import {
   parse,
   set,
   startOfDay,
+  startOfWeek,
 } from "date-fns";
 import type { HighlightDates } from "./types";
 
@@ -84,7 +86,12 @@ export function highlightDatesToModifiers(highlightDates: HighlightDates | undef
 } {
   const byClassName = new Map<string, Date[]>();
   const add = (className: string, dates: Date[]) => {
-    byClassName.set(className, [...(byClassName.get(className) ?? []), ...dates]);
+    const existing = byClassName.get(className);
+    if (existing) {
+      existing.push(...dates);
+    } else {
+      byClassName.set(className, [...dates]);
+    }
   };
 
   for (const entry of highlightDates ?? []) {
@@ -108,4 +115,108 @@ export function highlightDatesToModifiers(highlightDates: HighlightDates | undef
     modifiersClassNames[key] = className;
   });
   return { modifiers, modifiersClassNames };
+}
+
+/** Weeks start on Monday in the WeekPicker. */
+export const WEEK_STARTS_ON = 1 as const;
+
+/** Rounds a min date up to the start of the first whole week on or after it. */
+export function roundMinDateToWeekStart(date: Date | null | undefined): Date | undefined {
+  if (!date) return undefined;
+  const weekStart = startOfWeek(date, { weekStartsOn: WEEK_STARTS_ON });
+  return isBefore(date, weekStart) ? weekStart : addDays(weekStart, 7);
+}
+
+/** Rounds a max date down to the end of the last whole week on or before it. */
+export function roundMaxDateToWeekEnd(date: Date | null | undefined): Date | undefined {
+  if (!date) return undefined;
+  const weekEnd = endOfWeek(date, { weekStartsOn: WEEK_STARTS_ON });
+  return isBefore(date, weekEnd) ? addDays(startOfWeek(date, { weekStartsOn: WEEK_STARTS_ON }), -1) : weekEnd;
+}
+
+/**
+ * Finds the unquoted week-of-year token (`w` or `ww`) in a date-fns format string.
+ * Returns its position and length, or null when there is none.
+ */
+function findWeekToken(dateFormat: string): { index: number; length: number } | null {
+  let i = 0;
+  while (i < dateFormat.length) {
+    const char = dateFormat[i];
+    if (char === "'") {
+      // Skip a quoted literal ('' inside quotes is an escaped quote).
+      i += 1;
+      while (i < dateFormat.length) {
+        if (dateFormat[i] === "'" && dateFormat[i + 1] === "'") {
+          i += 2;
+        } else if (dateFormat[i] === "'") {
+          i += 1;
+          break;
+        } else {
+          i += 1;
+        }
+      }
+      continue;
+    }
+    let end = i;
+    while (dateFormat[end] === char) end += 1;
+    if (char === "w" && dateFormat[end] !== "o") return { index: i, length: end - i };
+    i = end;
+  }
+  return null;
+}
+
+/**
+ * Strictly parses text in a week format such as `'W'ww - MMM d, yyyy`.
+ *
+ * date-fns `parse` refuses week tokens alongside day/month tokens, so the week number is
+ * tried as a literal (1–53) and the result must format back to exactly the typed text.
+ * That also guarantees the typed week number matches the typed date. Formats without a
+ * week token fall back to `parseDateInput`.
+ */
+export function parseWeekInput(text: string, dateFormat: string, locale?: Locale): Date | null {
+  // Plain strict parsing handles formats date-fns accepts, including week-only ones such as
+  // `'KW'ww Y`; it throws only when week tokens are mixed with calendar-date tokens.
+  try {
+    return parseDateInput(text, dateFormat, locale);
+  } catch {
+    // Fall through to the week-literal workaround below.
+  }
+  const token = findWeekToken(dateFormat);
+  if (!token) return null;
+  const trimmed = text.trim();
+  if (!trimmed) return null;
+
+  const before = dateFormat.slice(0, token.index);
+  const after = dateFormat.slice(token.index + token.length);
+  for (let week = 1; week <= 53; week += 1) {
+    const literal = String(week).padStart(token.length, "0");
+    let parsed: Date;
+    try {
+      // Digits aren't format tokens, so the week number goes in unquoted (quoting it next to
+      // a quoted prefix like 'KW' would form '', an escaped quote).
+      parsed = parse(trimmed, `${before}${literal}${after}`, new Date(), { locale });
+    } catch {
+      return null;
+    }
+    if (isValid(parsed) && format(parsed, dateFormat, { locale }) === trimmed) return parsed;
+  }
+  return null;
+}
+
+/**
+ * ArrowUp/ArrowDown in the WeekPicker: ArrowUp moves a week earlier, ArrowDown a week later
+ * (as before). With nothing selected it starts at this week's Monday. Returns null outside
+ * the (week-rounded) bounds.
+ */
+export function stepWeek(
+  date: Date | null | undefined,
+  key: "ArrowUp" | "ArrowDown",
+  minDate?: Date | null,
+  maxDate?: Date | null,
+): Date | null {
+  const next =
+    date && isValid(date)
+      ? addDays(date, key === "ArrowUp" ? -7 : 7)
+      : startOfWeek(new Date(), { weekStartsOn: WEEK_STARTS_ON });
+  return isWithinDateBounds(next, minDate, maxDate) ? next : null;
 }
