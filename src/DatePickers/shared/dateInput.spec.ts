@@ -101,6 +101,12 @@ describe("parseWeekInput", () => {
     expect(parseWeekInput("", "'W'ww - MMM d, yyyy", enUS)).toBeNull();
   });
 
+  it("parses week-only formats with plain strict parsing", () => {
+    // ISO-style week 6 of 2025 in German starts on Monday 3 February.
+    expect(parseWeekInput("KW06 2025", "'KW'ww Y", de)).toEqual(new Date(2025, 1, 3));
+    expect(parseWeekInput("KW6 2025", "'KW'ww Y", de)).toBeNull();
+  });
+
   it("ignores a quoted w and falls back to plain parsing without a week token", () => {
     expect(parseWeekInput("w 2019-Jan-09", "'w' yyyy-MMM-dd", enUS)).toEqual(new Date(2019, 0, 9));
   });
