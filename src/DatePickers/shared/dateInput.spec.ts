@@ -1,4 +1,4 @@
-import { de } from "date-fns/locale";
+import { de, enUS, zhCN } from "date-fns/locale";
 import { describe, expect, it } from "vitest";
 import {
   formatDateInput,
@@ -6,7 +6,11 @@ import {
   highlightDatesToModifiers,
   isWithinDateBounds,
   parseDateInput,
+  parseWeekInput,
+  roundMaxDateToWeekEnd,
+  roundMinDateToWeekStart,
   stepDate,
+  stepWeek,
   withTimeOf,
 } from "./dateInput";
 
@@ -80,5 +84,43 @@ describe("withTimeOf", () => {
     const date = new Date(2019, 0, 5);
     expect(withTimeOf(date, undefined)).toBe(date);
     expect(withTimeOf(date, new Date("nope"))).toBe(date);
+  });
+});
+
+describe("parseWeekInput", () => {
+  it("parses the translated week formats strictly", () => {
+    expect(parseWeekInput("W02 - Jan 9, 2019", "'W'ww - MMM d, yyyy", enUS)).toEqual(new Date(2019, 0, 9));
+    expect(parseWeekInput("KW02 - 9. Jan. 2019", "'KW'ww - d. MMM yyyy", de)).toEqual(new Date(2019, 0, 9));
+    expect(parseWeekInput("周02 - 2019年1月 9日", "'周'ww - yyyy年MMM d日", zhCN)).toEqual(new Date(2019, 0, 9));
+  });
+
+  it("rejects partial text and a week number that doesn't match the date", () => {
+    expect(parseWeekInput("W02 - Jan 9, 201", "'W'ww - MMM d, yyyy", enUS)).toBeNull();
+    expect(parseWeekInput("W2 - Jan 9, 2019", "'W'ww - MMM d, yyyy", enUS)).toBeNull();
+    expect(parseWeekInput("W05 - Jan 9, 2019", "'W'ww - MMM d, yyyy", enUS)).toBeNull();
+    expect(parseWeekInput("", "'W'ww - MMM d, yyyy", enUS)).toBeNull();
+  });
+
+  it("ignores a quoted w and falls back to plain parsing without a week token", () => {
+    expect(parseWeekInput("w 2019-Jan-09", "'w' yyyy-MMM-dd", enUS)).toEqual(new Date(2019, 0, 9));
+  });
+});
+
+describe("week rounding and stepping", () => {
+  it("rounds min/max inwards to whole Monday-Sunday weeks", () => {
+    // Wed 2019-01-09 → next Monday; Monday itself → following Monday (as before).
+    expect(roundMinDateToWeekStart(new Date(2019, 0, 9))).toEqual(new Date(2019, 0, 14));
+    // Wed 2019-01-23 → the previous Sunday.
+    expect(roundMaxDateToWeekEnd(new Date(2019, 0, 23))).toEqual(new Date(2019, 0, 20));
+    expect(roundMinDateToWeekStart(undefined)).toBeUndefined();
+  });
+
+  it("ArrowUp goes a week earlier, ArrowDown a week later, within bounds", () => {
+    const min = new Date(2019, 0, 7);
+    const max = new Date(2019, 0, 27);
+    expect(stepWeek(new Date(2019, 0, 16), "ArrowUp", min, max)).toEqual(new Date(2019, 0, 9));
+    expect(stepWeek(new Date(2019, 0, 16), "ArrowDown", min, max)).toEqual(new Date(2019, 0, 23));
+    expect(stepWeek(new Date(2019, 0, 9), "ArrowUp", min, max)).toBeNull();
+    expect(stepWeek(new Date(2019, 0, 23), "ArrowDown", min, max)).toBeNull();
   });
 });

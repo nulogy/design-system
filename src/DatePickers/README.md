@@ -43,15 +43,32 @@ The `onChange` callback provides an object of type `WeekRange` with the followin
 | `weekNumber` | `number` | The ISO week number of the selected week    |
 | `year`       | `number` | The year of the selected week               |
 
+## Ref
+
+The ref is a small imperative handle, `DatePickerHandle` (shared with `DatePicker`):
+
+| Method          | Description                  |
+| --------------- | ---------------------------- |
+| `focus()`       | Moves focus to the input     |
+| `setOpen(open)` | Opens or closes the calendar |
+
 ## Accessibility
 
-- Supports keyboard navigation with up/down arrows to move between weeks
-- Enter key toggles the calendar dropdown
-- Maintains focus management for keyboard users
+- Focus stays in the input, which owns the keyboard:
+  - ArrowUp moves to the previous week, ArrowDown to the next (within min/max)
+  - Enter opens and closes the calendar
+  - Escape closes the calendar, or restores the selected week's text if it is already closed
+- The calendar opens on focus or click and is a non-modal dialog (`aria-haspopup`, `aria-expanded`, `aria-controls` on the input). Its days and week numbers are clickable with the mouse but stay out of the tab order.
+
+## Typing a week
+
+- Typed text is parsed strictly against `dateFormat`: it must be the complete text, exactly as it would be displayed (for example `W03 - Jan 15, 2025`), and the week number must match the date. Anything else is ignored and the text reverts to the selected week when the input loses focus.
+- Emptying the input does not clear the selection; the text reverts on blur and `onChange` is not called.
 
 ## Technical Considerations
 
-- Weeks always start on Monday (ISO standard)
+- Weeks always start on Monday, and the calendar shows ISO week numbers
+- Clicking a day selects its whole week; clicking a week number selects that week
 - If a min or a max day falls in the middle of the week, that week will not be selectable.
 - The component is fully controlled through the `selected` prop
 - Internationalization support through the NDSProvider's locale context

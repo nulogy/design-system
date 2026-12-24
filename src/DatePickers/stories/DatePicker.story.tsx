@@ -350,6 +350,17 @@ export const TouchVariant = {
   },
 };
 
+// `inputProps.value` controls the displayed text (as with react-datepicker), e.g. to show a
+// custom summary of the selection.
+export const ControlledInputValue = {
+  render: () => (
+    <DatePicker selected={new Date(2019, 0, 1)} inputProps={{ labelText: "Expiry Date", value: "New Year's Day" }} />
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByLabelText("select a date")).toHaveValue("New Year's Day");
+  },
+};
+
 const FormIntegrationExample = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   return (

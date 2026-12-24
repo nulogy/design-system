@@ -1,31 +1,22 @@
-import propTypes from "@styled-system/prop-types";
-import {
-  addDays,
-  endOfWeek,
-  getWeek,
-  getYear,
-  isAfter,
-  isBefore,
-  isSameDay,
-  isValid,
-  startOfWeek,
-  subDays,
-} from "date-fns";
-import React, { forwardRef, useEffect, useState } from "react";
-import ReactDatePicker, { type ReactDatePickerCustomHeaderProps } from "react-datepicker";
+import { endOfWeek, getWeek, getYear, isValid, startOfWeek } from "date-fns";
+import type React from "react";
+import { forwardRef, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import Field, { type FieldProps } from "../Form/Field";
-import { InputFieldDefaultProps, type InputFieldProps } from "../Input/InputField";
-import { NDS_TO_DATE_FN_LOCALES_MAP } from "../locales.const";
-import { useComponentVariant } from "../NDSProvider/ComponentVariantContext";
+import type { FieldProps } from "../Form/Field";
+import type { InputFieldProps } from "../Input/InputField";
 import { useLocale } from "../NDSProvider/LocaleContext";
-import { registerDatePickerLocales } from "../utils/datePickerLocales";
-import { getSubset } from "../utils/subset";
-import { InlineValidation } from "../Validation";
-import { DatePickerHeader } from "./shared/components/DatePickerHeader";
-import DatePickerInput from "./shared/components/DatePickerInput";
-import { getPopperProps } from "./shared/helpers";
-import { DatePickerStyles } from "./shared/styles";
+import { Calendar } from "./shared/components/Calendar";
+import { PickerField } from "./shared/components/PickerField";
+import {
+  formatDateInput,
+  isWithinDateBounds,
+  parseWeekInput,
+  roundMaxDateToWeekEnd,
+  roundMinDateToWeekStart,
+  stepWeek,
+  WEEK_STARTS_ON,
+} from "./shared/dateInput";
+import type { DatePickerHandle } from "./shared/types";
 
 type OmittedFieldProps = "onChange" | "onBlur" | "onFocus";
 
@@ -52,192 +43,57 @@ interface WeekPickerProps extends Omit<FieldProps, OmittedFieldProps> {
   disableFlipping?: boolean;
 }
 
-const WEEK_START_DAY = 1; // Monday
+const toWeekRange = (date: Date): WeekRange => ({
+  startDate: startOfWeek(date, { weekStartsOn: WEEK_STARTS_ON }),
+  endDate: endOfWeek(date, { weekStartsOn: WEEK_STARTS_ON }),
+  weekNumber: getWeek(date, { weekStartsOn: WEEK_STARTS_ON }),
+  year: getYear(date),
+});
 
-const roundMinDateToWeekStart = (date: Date | undefined): Date | undefined => {
-  if (!date) return undefined;
-  const weekStart = startOfWeek(date, { weekStartsOn: WEEK_START_DAY });
-  return isBefore(date, weekStart) ? weekStart : addDays(weekStart, 7);
-};
-
-const roundMaxDateToWeekEnd = (date: Date | undefined): Date | undefined => {
-  if (!date) return undefined;
-  const weekEnd = endOfWeek(date, { weekStartsOn: WEEK_START_DAY });
-  return isBefore(date, weekEnd) ? addDays(startOfWeek(date, { weekStartsOn: WEEK_START_DAY }), -1) : weekEnd;
-};
-
-const WeekPicker = forwardRef<unknown, WeekPickerProps>(
-  (
-    {
-      dateFormat,
-      errorMessage,
-      errorList,
-      inputProps,
-      minDate,
-      maxDate,
-      locale,
-      disableFlipping,
-      className,
-      onInputChange,
-      onChange,
-      onBlur,
-      onFocus,
-      selected,
-      ...props
-    },
-    datePickerRef,
-  ) => {
-    const [selectedDate, setSelectedDate] = useState(selected);
+const WeekPicker = forwardRef<DatePickerHandle, WeekPickerProps>(
+  ({ dateFormat, minDate, maxDate, locale, onChange, ...props }, ref) => {
     const { locale: contextLocale } = useLocale();
-    const { i18n } = useTranslation();
-    const [ref, setRef] = useState(null);
-    const spaceProps = getSubset(props, propTypes.space);
-
     const currentLocale = locale || contextLocale;
-
-    const componentVariant = useComponentVariant();
-
-    const t = React.useMemo(() => {
-      return i18n.getFixedT(currentLocale);
-    }, [i18n, currentLocale]);
+    const { i18n } = useTranslation();
+    const t = useMemo(() => i18n.getFixedT(currentLocale), [i18n, currentLocale]);
 
     const defaultDateFormat = t("weekPicker date format");
-    const defaultPlaceholder = t("weekPicker placeholder");
-    const weekShorthand = t("week shorthand");
-
     const finalDateFormat = dateFormat || defaultDateFormat;
 
-    useEffect(() => {
-      registerDatePickerLocales();
-    }, []);
-
-    useEffect(() => {
-      setSelectedDate(selected);
-    }, [selected]);
-
+    // A min or max in the middle of a week makes that whole week unselectable.
     const roundedMinDate = roundMinDateToWeekStart(minDate);
     const roundedMaxDate = roundMaxDateToWeekEnd(maxDate);
 
-    const onRefChange = React.useCallback((node) => {
-      if (node) {
-        setRef(node);
-      }
-    }, []);
-
-    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-      if (onInputChange) {
-        onInputChange(event.target.value);
-      }
-    };
-
-    const handleSelectedDateChange = (date: Date) => {
-      if (!isValid(date)) {
-        return;
-      }
-
-      if (onChange) {
-        onChange({
-          startDate: startOfWeek(date, { weekStartsOn: WEEK_START_DAY }),
-          endDate: endOfWeek(date, { weekStartsOn: WEEK_START_DAY }),
-          weekNumber: getWeek(date, { weekStartsOn: WEEK_START_DAY }),
-          year: getYear(date),
-        });
-      }
-      setSelectedDate(date);
-    };
-
-    const handleUpKey = () => {
-      const newSelectedDate = isValid(selectedDate)
-        ? subDays(selectedDate, 7)
-        : startOfWeek(new Date(), { weekStartsOn: 1 });
-      if (!roundedMinDate || isAfter(newSelectedDate, roundedMinDate) || isSameDay(newSelectedDate, roundedMinDate)) {
-        handleSelectedDateChange(newSelectedDate);
-      }
-    };
-
-    const handleDownKey = () => {
-      const newSelectedDate = isValid(selectedDate)
-        ? addDays(selectedDate, 7)
-        : startOfWeek(new Date(), { weekStartsOn: 1 });
-      if (!roundedMaxDate || isBefore(newSelectedDate, roundedMaxDate) || isSameDay(newSelectedDate, roundedMaxDate)) {
-        handleSelectedDateChange(newSelectedDate);
-      }
-    };
-
-    const handleEnterKey = () => {
-      if (ref) {
-        const isOpen = ref.isCalendarOpen();
-        ref.setOpen(!isOpen);
-      }
-    };
-
-    const renderCustomHeader = (props: ReactDatePickerCustomHeaderProps) => {
-      return <DatePickerHeader locale={currentLocale} {...props} />;
-    };
-
-    const weekPickerRefHandler = (r: ReactDatePicker) => {
-      if (datePickerRef && typeof datePickerRef !== "function") {
-        datePickerRef.current = r;
-      }
-      onRefChange(r);
-    };
-
-    const customInputProps = {
-      ...InputFieldDefaultProps,
-      error: !!(errorMessage || errorList),
-      ...inputProps,
-      placeholder:
-        inputProps?.placeholder || (finalDateFormat === defaultDateFormat ? defaultPlaceholder : finalDateFormat),
-    };
-
-    const customInput = (
-      <DatePickerInput
-        locale={currentLocale}
-        variant={componentVariant}
-        inputProps={customInputProps}
-        dateFormat={finalDateFormat}
-        onInputChange={handleInputChange}
-        onUpKeyPress={handleUpKey}
-        onDownKeyPress={handleDownKey}
-        onEnterKeyPress={handleEnterKey}
-      />
-    );
-
     return (
-      <Field className={`${className} nds-date-picker`} {...spaceProps}>
-        {/* Single global style: base calendar layout + week overrides. Rendering a
-            separate WeekPickerStyles here used to collide with DatePickerStyles (both
-            createGlobalStyle with empty static parts share an id and get deduped), so
-            only one injected and the calendar rendered unstyled. */}
-        <DatePickerStyles locale={currentLocale} weekPicker />
-        <ReactDatePicker
-          showWeekNumbers
-          showWeekPicker
-          fixedHeight
-          weekLabel={weekShorthand}
-          calendarStartDay={WEEK_START_DAY}
-          selected={selectedDate}
-          openToDate={selectedDate}
-          dateFormat={finalDateFormat}
-          onChange={handleSelectedDateChange}
-          customInput={customInput}
-          renderCustomHeader={renderCustomHeader}
-          strictParsing
-          minDate={roundedMinDate}
-          maxDate={roundedMaxDate}
-          locale={NDS_TO_DATE_FN_LOCALES_MAP[currentLocale]}
-          ref={weekPickerRefHandler}
-          onFocus={onFocus}
-          onBlur={onBlur}
-          popperPlacement="bottom-start"
-          popperProps={getPopperProps(disableFlipping)}
-          // Portal the calendar into the same node as the other pickers so the
-          // `#nds-date-picker-portal`-scoped base + week styles actually apply.
-          portalId="nds-date-picker-portal"
-          disabledKeyboardNavigation
-        />
-        <InlineValidation mt="x1" errorMessage={errorMessage} errorList={errorList} />
-      </Field>
+      <PickerField
+        {...props}
+        ref={ref}
+        locale={locale}
+        onChange={(date) => {
+          if (date && isValid(date)) onChange?.(toWeekRange(date));
+        }}
+        // Emptying the input doesn't clear the week: the text reverts on blur (as before).
+        clearable={false}
+        // No default width: the input sizes to its (long) week text, as before.
+        defaultInputWidth="fit-content"
+        placeholder={finalDateFormat === defaultDateFormat ? t("weekPicker placeholder") : finalDateFormat}
+        formatValue={(date, dateFnsLocale) => formatDateInput(date, finalDateFormat, dateFnsLocale)}
+        parseValue={(text, dateFnsLocale) => parseWeekInput(text, finalDateFormat, dateFnsLocale)}
+        isSelectable={(date) => isWithinDateBounds(date, roundedMinDate, roundedMaxDate)}
+        stepValue={(current, key) => stepWeek(current, key, roundedMinDate, roundedMaxDate)}
+        renderCalendar={({ selected, month, onMonthChange, onSelect, locale: calendarLocale }) => (
+          <Calendar
+            locale={calendarLocale}
+            selected={selected}
+            onSelect={onSelect}
+            month={month}
+            onMonthChange={onMonthChange}
+            minDate={roundedMinDate}
+            maxDate={roundedMaxDate}
+            weekPicker={{ weekLabel: t("week shorthand") }}
+          />
+        )}
+      />
     );
   },
 );
