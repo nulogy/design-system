@@ -95,6 +95,8 @@ export const WithCustomLocale = {
       // The weekday header row is aria-hidden, so query its text directly. Weeks start on Monday.
       const dayNames = popup.querySelectorAll(".rdp-weekday");
       await expect(dayNames[0].textContent).toContain("lu");
+      // The popup's accessible name is translated too.
+      await expect(screen.getByRole("dialog", { name: "Calendrier" })).toBe(popup);
     });
   },
 };

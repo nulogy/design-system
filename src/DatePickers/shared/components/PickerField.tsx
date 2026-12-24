@@ -136,15 +136,18 @@ export const PickerField = forwardRef<DatePickerHandle, PickerFieldProps>(
       setSelectedDate(selected ?? null);
     }, [selected]);
 
-    // Keep the text in step with the selection, and with format/locale changes. Typed text
-    // that parses to the selection formats to itself, so this never fights the user's typing.
+    // Keep the text in step with the selection, and with format/locale changes. It is keyed on
+    // the timestamp too, so a new selection discards stale edits even when the format hides
+    // what changed (e.g. stepping a day with a month-only format). Typed text that parses to
+    // the selection formats to itself, so this never fights the user's typing.
     const formattedSelection = format(selectedDate);
+    const selectedTime = selectedDate && isValid(selectedDate) ? selectedDate.getTime() : null;
+    // biome-ignore lint/correctness/useExhaustiveDependencies: keyed on the timestamp, not the Date identity.
     useEffect(() => {
       setInputValue(formattedSelection);
-    }, [formattedSelection]);
+    }, [formattedSelection, selectedTime]);
 
     // Show the selection's month when the selection changes.
-    const selectedTime = selectedDate && isValid(selectedDate) ? selectedDate.getTime() : null;
     // biome-ignore lint/correctness/useExhaustiveDependencies: keyed on the timestamp, not the Date identity.
     useEffect(() => {
       if (selectedDate && isValid(selectedDate)) setMonth(selectedDate);

@@ -174,8 +174,15 @@ function findWeekToken(dateFormat: string): { index: number; length: number } | 
  * week token fall back to `parseDateInput`.
  */
 export function parseWeekInput(text: string, dateFormat: string, locale?: Locale): Date | null {
+  // Plain strict parsing handles formats date-fns accepts, including week-only ones such as
+  // `'KW'ww Y`; it throws only when week tokens are mixed with calendar-date tokens.
+  try {
+    return parseDateInput(text, dateFormat, locale);
+  } catch {
+    // Fall through to the week-literal workaround below.
+  }
   const token = findWeekToken(dateFormat);
-  if (!token) return parseDateInput(text, dateFormat, locale);
+  if (!token) return null;
   const trimmed = text.trim();
   if (!trimmed) return null;
 

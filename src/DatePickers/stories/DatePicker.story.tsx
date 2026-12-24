@@ -296,7 +296,7 @@ export const KeyboardToggleAndDismiss: Story = {
       await findCalendar();
     });
     await step("the input announces and controls the calendar popup", async () => {
-      const popup = screen.getByRole("dialog", { name: "calendar" });
+      const popup = screen.getByRole("dialog", { name: "Calendar" });
       await expect(input).toHaveAttribute("aria-haspopup", "dialog");
       await expect(input).toHaveAttribute("aria-expanded", "true");
       await expect(input).toHaveAttribute("aria-controls", popup.id);
@@ -358,6 +358,18 @@ export const ControlledInputValue = {
   ),
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByLabelText("select a date")).toHaveValue("New Year's Day");
+  },
+};
+
+// A new selection replaces stale typed text even when the format hides what changed.
+export const CoarseFormatResync: Story = {
+  args: { selected: new Date(2019, 0, 15), dateFormat: "yyyy-MM", inputProps: { labelText: "Expiry Date" } },
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByLabelText("select a date");
+    await userEvent.type(input, "x");
+    await expect(input).toHaveValue("2019-01x");
+    await userEvent.keyboard("{ArrowUp}");
+    await expect(input).toHaveValue("2019-01");
   },
 };
 
