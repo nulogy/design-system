@@ -2,7 +2,7 @@ import { useMergeRefs } from "@floating-ui/react";
 import propTypes from "@styled-system/prop-types";
 import { isSameDay, isValid } from "date-fns";
 import type React from "react";
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { forwardRef, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Field } from "../Form";
 import { InputField, InputFieldDefaultProps } from "../Input/InputField";
@@ -65,6 +65,7 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
     const inputRef = useRef<HTMLInputElement | null>(null);
     // Set while focus returns to the input after Escape, so that focus doesn't reopen the calendar.
     const skipOpenOnFocus = useRef(false);
+    const popoverId = useId();
 
     useEffect(() => {
       setSelectedDate(selected ?? null);
@@ -233,8 +234,11 @@ const DatePicker = forwardRef<DatePickerHandle, Props>(
           }}
           aria-haspopup="dialog"
           aria-expanded={isOpen}
+          aria-controls={isOpen ? popoverId : undefined}
         />
         <DatePickerPopover
+          id={popoverId}
+          label={t("calendar")}
           open={isOpen}
           onOpenChange={(open, reason) => {
             if (!open && reason === "escape-key" && document.activeElement !== inputElement) {

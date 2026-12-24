@@ -84,7 +84,12 @@ export function highlightDatesToModifiers(highlightDates: HighlightDates | undef
 } {
   const byClassName = new Map<string, Date[]>();
   const add = (className: string, dates: Date[]) => {
-    byClassName.set(className, [...(byClassName.get(className) ?? []), ...dates]);
+    const existing = byClassName.get(className);
+    if (existing) {
+      existing.push(...dates);
+    } else {
+      byClassName.set(className, [...dates]);
+    }
   };
 
   for (const entry of highlightDates ?? []) {

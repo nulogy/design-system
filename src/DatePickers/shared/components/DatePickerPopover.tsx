@@ -14,6 +14,10 @@ import { styled } from "styled-components";
 import { resolveFontFamily } from "../styles";
 
 type DatePickerPopoverProps = {
+  /** id for the popup, referenced by the input's `aria-controls`. */
+  id: string;
+  /** Accessible name for the popup. */
+  label: string;
   open: boolean;
   onOpenChange: (open: boolean, reason?: OpenChangeReason) => void;
   /** The input the calendar is anchored to; focus returns to it on Escape. */
@@ -29,6 +33,8 @@ type DatePickerPopoverProps = {
  * Rendered through a portal so it escapes `overflow: hidden` parents such as Modal.
  */
 export function DatePickerPopover({
+  id,
+  label,
   open,
   onOpenChange,
   referenceElement,
@@ -65,6 +71,10 @@ export function DatePickerPopover({
         style={floatingStyles}
         locale={locale}
         data-testid="date-picker-calendar"
+        id={id}
+        // Non-modal: focus stays in the input, which owns the keyboard.
+        role="dialog"
+        aria-label={label}
         {...getFloatingProps({
           // Keep focus on the input: it owns the keyboard, and blurring it would revert typed text.
           onMouseDown: (event: React.MouseEvent) => event.preventDefault(),
