@@ -1,0 +1,66 @@
+locales/de_DE.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+src/DatePickers/shared/dateInput.spec.ts
+  s_dca61d214491f7::t_2e375c3e4989dc 104-109
+src/DatePickers/stories/WeekPicker.story.tsx
+  s_dca61d214491f7::t_2e375c3e4989dc 98-99
+locales/ja_JP.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/fr_FR.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/de_AT.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+src/DatePickers/stories/DatePicker.story.tsx
+  s_dca61d214491f7::t_2e375c3e4989dc 364-375
+  s_dca61d214491f7::t_f20d33a03cbc5f 299
+locales/sk_SK.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/nl_NL.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/uk_UA.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+src/DatePickers/shared/components/PickerField.tsx
+  s_dca61d214491f7::t_546720a854fff4 139-142,144-145,148
+src/DatePickers/shared/dateInput.ts
+  s_dca61d214491f7::t_546720a854fff4 177-183,185
+locales/es_MX.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/zh_CN.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/pa_IN.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/es_ES.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/it_IT.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/pt_BR.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/cs_CZ.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/en_US.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/vi_VN.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/ro_RO.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/hu_HU.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+locales/pl_PL.json
+  s_dca61d214491f7::t_f20d33a03cbc5f 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e6145cc648d8f5d45c8a4da3f6e957d54e2a94d2",
+  "prompts": {},
+  "sessions": {
+    "s_dca61d214491f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68147c35-a098-46cd-91ef-0bfdad61b883",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Herdman <james.herdman@gmail.com>"
+    }
+  }
+}
